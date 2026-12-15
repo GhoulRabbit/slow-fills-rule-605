@@ -1,0 +1,29 @@
+\subsection{How many waits would have to be wrong?}
+
+A scale error in all three averages is different from a calculation that misrecords a few long waits. For the second experiment we cap both actual and reported waits at 24 hours. We hold fixed the histogram, price quantities and unit amounts. Within each cell we let up to the same fraction \(\eta\) of \emph{each} price class contribute a different wait to its class average. Understatement allows any reduction down to zero. Replacement permits any value from zero to 24 hours. Either rule can target particular waits. Theorem~\ref{thm:f6-replace} gives the sharp bounds for both.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\belowcaptionskip}{4bp}
+\renewcommand{\arraystretch}{1.16}
+\caption{IBBD sensitivity to errors in conditional waits}\label{tab:f6-errors}
+\setlength{\tabcolsep}{2bp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\hline
+&\multicolumn{2}{c}{1\% replacement}&\multicolumn{2}{c}{Understatement}&\multicolumn{2}{c}{Replacement}\\
+Month & Outside & Cash & Count & Cash & Count & Cash\\
+\hline
+% begin clock
+Aug & \(60.67\) & \(131.4\) & \(11.051\) & \(1.673\) & \(10.266\) & \(1.570\) \\
+Sep & \(57.90\) & \(269.7\) & \(12.172\) & \(2.352\) & \(10.990\) & \(2.225\) \\
+Oct & \(62.54\) & \(565.2\) & \(14.301\) & \(3.793\) & \(13.590\) & \(3.643\) \\
+% end clock
+\hline
+\end{tabular*}
+\par\vspace{5bp}
+\begin{minipage}{\linewidth}
+The first pair gives the minimum outside percentage of late shares and the shortfall floor in thousands of dollars. The last four columns are critical values of \(\eta\) in percent. Count is the first allowance at which the outside floor reaches Mix. Cash is the first allowance at which the shortfall floor reaches zero. All cash columns use \(\Gamma=4\).
+\end{minipage}
+\end{table}
+
+As \(\eta\) rises the feasible allocations expand. The formulas in Theorem~\ref{thm:f6-replace} also imply continuity, since each volume endpoint uses finitely many continuous maxima and minima. We bisect to find the smallest \(\eta\) at which the infimum over feasible allocations reaches zero for cash or Mix for the outside fraction. An allocation need only approach that value. Table~\ref{tab:f6-errors} separates two conclusions. In August the critical replacement allowance for cash is about \(1.570\%\) per class, compared with \(10.266\%\) for the count. In October the fivefold cash floor is more fragile still. Its critical allowance is about \(0.33244\%\) per class. These thresholds condition on the stated margins. An error in the histogram itself, or a reassignment across price outcomes, lies outside this exercise.

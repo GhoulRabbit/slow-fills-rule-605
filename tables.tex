@@ -1,0 +1,253 @@
+\section{The one-second tail in public execution reports}\label{sec:execution-data}
+
+In October, the IBBD file records 1.56 billion executed shares of ordinary market orders. Only \(18.82\%\) executed outside the quote. For the 248.6 million shares executed at least a second after receipt, the lower bound on that fraction is \(64.48\%\). How much of this difference could arise simply because the slow shares came from a different set of stocks and order sizes?
+
+\subsection{What the files measure}
+
+We use 21 public detailed monthly reports under Rule 605, covering August through October 2026 for each of seven reporting codes. The amended rule defines the covered orders and execution statistics \cite{SEC605Rule}. The plan specifies a record for each combination of security, order type and order size \cite[Section VI and Exhibit A]{SEC605Plan}. We retain the ordinary market-order code \texttt{MXXNN}. Within a report, a cell is the combination of symbol, lot-size flag and order-notional band. The size bands are in dollars. A partial execution contributes the shares filled at that time. The weights throughout are executed shares \cite[Example 27-1 and Question 37]{SEC605FAQ}.
+
+The source manifest lists each original URL and the SHA-256 digests of the archive and its text member. IBBD denotes the Interactive Brokers broker-dealer report.\footnote{The publisher lists these files on its \href{https://www.interactivebrokers.com/en/general/about/IBKR-IBBD-Reports.php}{Rule 605 disclosure page}. We use the IBBD files specified in the manifest.} We keep all seven reporting codes separate. Order flow can appear at more than one point along a route, and the files lack common order identifiers. Adding the reports could count the same execution twice.
+
+There are 1,669,259 retained rows, of which 1,666,338 have positive executed volume. In every row the eight timing quantities (fields 14--21) sum exactly to the combined quantity in the improved, at-quote and outside-quote classes (fields 37, 40 and 42), in millionths of a share. Fields 39, 41 and 44 give the corresponding share-weighted mean times in milliseconds. The first bin starts at zero. Table~\ref{tab:f6-horizon} lists the seven remaining lower endpoints. We include an execution at the cutoff in the late group.
+
+We use these matching margins even when other fields disagree. In particular, each of fields 12 and 13 separately equals the timing total in every positive IBBD cell. Adding the two would count the reported volume twice. We also find cells where the timing total exceeds the reported covered quantity. We examine the effect of these discrepancies below.
+
+For each cell \(c\), let \(t_c\), \(w_c\) and \(d_c\) count all executed shares, outside-quote shares and late shares. Write \(D=\sum_c d_c\). The composition benchmark assigns each late share the outside fraction of its own cell. Its value in percent is
+\[
+   \mathrm{Mix}=\frac{100}{D}\sum_{c:t_c>0}d_c\,\frac{w_c}{t_c}.
+\]
+This construction holds fixed the distribution of late shares across cells. The observed price-class mean times may themselves preclude independence of time and price class within cells. We use Mix as a reference point, without assuming an independent allocation is feasible.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\belowcaptionskip}{4bp}
+\renewcommand{\arraystretch}{1.42}
+\caption{Market orders executed at least one second after receipt, 2026}\label{tab:f6-scope}
+\setlength{\tabcolsep}{2.5bp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\hline
+Code & Month & Late (m) & Late (\%) & Mix & Lower & Upper & Cash floor \\
+\hline
+% begin scope
+CRFN & Aug & \(83.9\) & \(1.09\) & \(57.95\) & \(44.01\) & \(87.65\) & \(0.337\) \\
+CRFN & Sep & \(110.9\) & \(1.48\) & \(60.25\) & \(41.55\) & \(89.90\) & \(-0.006\) \\
+CRFN & Oct & \(138.9\) & \(1.88\) & \(42.35\) & \(28.23\) & \(77.77\) & \(-0.605\) \\
+FIBS & Aug & \(177.0\) & \(2.48\) & \(17.28\) & \(9.74\) & \(53.75\) & \(-12.820\) \\
+FIBS & Sep & \(476.4\) & \(5.97\) & \(9.03\) & \(4.65\) & \(27.41\) & \(-17.232\) \\
+FIBS & Oct & \(481.7\) & \(6.68\) & \(9.20\) & \(4.49\) & \(25.42\) & \(-15.148\) \\
+HOOD & Aug & \(84.4\) & \(1.07\) & \(57.87\) & \(43.82\) & \(87.72\) & \(0.320\) \\
+HOOD & Sep & \(111.2\) & \(1.46\) & \(60.26\) & \(41.50\) & \(89.94\) & \(-0.012\) \\
+HOOD & Oct & \(144.6\) & \(1.92\) & \(43.36\) & \(29.49\) & \(78.52\) & \(-0.612\) \\
+IBBD & Aug & \(253.6\) & \(16.80\) & \(50.25\) & \(62.55\) & \(94.90\) & \(0.405\) \\
+IBBD & Sep & \(216.8\) & \(15.74\) & \(45.35\) & \(60.07\) & \(92.34\) & \(0.536\) \\
+IBBD & Oct & \(248.6\) & \(15.93\) & \(46.72\) & \(64.48\) & \(93.17\) & \(0.836\) \\
+JNST & Aug & \(11.7\) & \(0.32\) & \(63.02\) & \(63.77\) & \(74.95\) & \(0.467\) \\
+JNST & Sep & \(8.8\) & \(0.28\) & \(60.52\) & \(59.12\) & \(70.48\) & \(0.092\) \\
+JNST & Oct & \(7.5\) & \(0.24\) & \(62.39\) & \(60.94\) & \(74.06\) & \(0.145\) \\
+NFSC & Aug & \(127.0\) & \(1.66\) & \(19.71\) & \(16.66\) & \(43.13\) & \(-8.098\) \\
+NFSC & Sep & \(177.8\) & \(2.06\) & \(18.20\) & \(14.46\) & \(42.33\) & \(-8.600\) \\
+NFSC & Oct & \(190.0\) & \(2.40\) & \(16.49\) & \(12.64\) & \(39.17\) & \(-9.897\) \\
+NITE & Aug & \(218.5\) & \(2.31\) & \(40.94\) & \(37.80\) & \(69.55\) & \(0.156\) \\
+NITE & Sep & \(293.8\) & \(3.09\) & \(41.63\) & \(37.43\) & \(69.83\) & \(0.264\) \\
+NITE & Oct & \(394.9\) & \(4.00\) & \(36.82\) & \(30.63\) & \(64.57\) & \(0.621\) \\
+% end scope
+\hline
+\end{tabular*}
+\par\vspace{5bp}
+\begin{minipage}{\linewidth}
+Late volume is in millions of shares and as a percentage of executed volume. Mix and the two bounds are percentages of late volume outside the quote. The last column gives the lower bound on late net shortfall in millions of dollars at \(\Gamma=4\). Each line uses one report.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:f6-scope} gives the full cross-section at one second. The lower bound exceeds Mix in all three IBBD reports and in the August JNST report. The other 17 intervals contain Mix. The sign of the dollar bound can differ. For example, NITE has a positive dollar floor in every month, though the outside-share interval contains Mix each time. The dollars depend on the amounts attached to the shares.
+
+We focus on IBBD because the separation there recurs in every month and applies to substantial volume. This choice follows inspection of the panel. The exercise describes the selected reports. Differences in customer flow, security composition, order instructions and the point at which a reporting entity receives an order preclude a broker ranking from these figures.
+
+\subsection{How much information is in the eight bins?}
+
+In October, reweighting cells raises the outside fraction from \(18.82\%\) to \(46.72\%\). Even after that adjustment, the smallest feasible outside count exceeds the benchmark by 44.14 million shares. Table~\ref{tab:f6-strength} traces the remaining difference to two distinct features of the disclosures.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\belowcaptionskip}{4bp}
+\renewcommand{\arraystretch}{1.16}
+\caption{IBBD outside shares at one second under different information sets}\label{tab:f6-strength}
+\setlength{\tabcolsep}{2bp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\hline
+Month & All & Mix & Fréchet & Mean & 2 prices & 2 bins & Full & Excess \\
+\hline
+% begin strength
+Aug & \(19.69\) & \(50.25\) & \(28.05\) & \(59.28\) & \(60.97\) & \(60.93\) & \(62.55\) & \(31.18\) \\
+Sep & \(18.16\) & \(45.35\) & \(22.22\) & \(57.09\) & \(59.36\) & \(57.92\) & \(60.07\) & \(31.93\) \\
+Oct & \(18.82\) & \(46.72\) & \(23.36\) & \(62.21\) & \(63.86\) & \(62.91\) & \(64.48\) & \(44.14\) \\
+% end strength
+\hline
+\end{tabular*}
+\par\vspace{5bp}
+\begin{minipage}{\linewidth}
+All is the outside percentage of all executed shares. Fréchet through Full are lower bounds in percent of late shares. Excess is the full lower bound less the Mix count, in millions of shares. The two coarsenings discard different information.
+\end{minipage}
+\end{table}
+
+The Fréchet calculation allows the early group to absorb up to \(t_c-d_c\) outside shares. Even a single moment inequality changes the conclusion. Every late improved or at-quote share consumes at least 1,000 milliseconds of the corresponding aggregate time budget. If \(M_c^+\) is the sum of the two upper time budgets in share-milliseconds, the outside count in the late group is at least
+\[
+ \max\{0,\ w_c-(t_c-d_c),\ d_c-M_c^+/1000\}.
+\]
+The Mean column sums this bound over cells. It already puts the outside share above Mix in all three months.
+
+The two coarsening experiments separate the value of the price detail from the value of the time detail. The first combines improved and at-quote shares, retaining their volume-weighted mean time and all eight time bins. The second retains all three means but collapses the time distribution to the intervals below and above the one-second cut, including the boundary in the second interval. Restoring all eight bins raises the latter lower bound by 1.56 to 2.16 percentage points across months. The effect is more consequential in dollars.
+
+\subsection{Dollar amounts and a change of sign}
+
+For each cell we multiply outside-quote volume by its average adverse amount (field 43) and subtract improved volume times its average improvement (field 38). The at-quote contribution is zero. The resulting net shortfall uses the rule's receipt-time quote benchmark. A negative value records net improvement. Negating shortfall gives the numerator of the summary price-improvement statistic \cite[Question 38]{SEC605FAQ}. For the late component, \(\Gamma\) bounds the ratio of late and early conditional mean amounts in either direction, separately for each nonzero price side in each cell where both groups have shares. We vary this parameter because the reports give no such ratio.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\belowcaptionskip}{4bp}
+\renewcommand{\arraystretch}{1.16}
+\caption{IBBD net shortfall and sensitivity to within-class prices}\label{tab:f6-money}
+\setlength{\tabcolsep}{2bp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\hline
+Month & All & No means & 2 bins & Full low & Full high & \(\Gamma^*_{2}\) & \(\Gamma^*_{8}\) \\
+\hline
+% begin cash
+Aug & \(-9.419\) & \(-3.442\) & \(0.180\) & \(0.405\) & \(12.476\) & \(4.202\) & \(4.468\) \\
+Sep & \(-9.872\) & \(-3.106\) & \(0.314\) & \(0.536\) & \(8.649\) & \(4.435\) & \(4.770\) \\
+Oct & \(-10.852\) & \(-3.186\) & \(0.625\) & \(0.836\) & \(9.387\) & \(4.839\) & \(5.163\) \\
+% end cash
+\hline
+\end{tabular*}
+\par\vspace{5bp}
+\begin{minipage}{\linewidth}
+Dollar figures are in millions. All covers every execution. The next four columns concern late executions at \(\Gamma=4\). No means and 2 bins give lower bounds. The last two columns locate the zero of the lower bound using two or eight time bins.
+\end{minipage}
+\end{table}
+
+The full-month figures in Table~\ref{tab:f6-money} favor improvement by more than \$9 million each month. At the one-second cut, the two-bin calculation already gives a positive floor at \(\Gamma=4\). Using all eight bins raises that floor by roughly \$211,000 to \$225,000. In October the distinction determines the sign at \(\Gamma=5\). To the nearest dollar, the two-bin lower bound permits net improvement approaching \$109,067. With eight bins the infimum is a net shortfall of \$106,831. Both calculations use exactly the same three price-class mean times. We selected this month and ratio after inspecting the results.
+
+The crossing values follow by bisection of the nonincreasing lower bound. They measure how far one can relax the restriction before the guaranteed positive sign disappears. Neither the crossing nor the illustrative value 4 estimates a behavioral parameter.
+
+\subsection{Rounding, the clock and the execution totals}
+
+Section VI(a) of the plan specifies rounding at six decimal places, with a seventh digit of five rounded up \cite{SEC605Plan}. Put \(\delta=5\times10^{-7}\). For a displayed nonnegative mean \(m\) in milliseconds we allow \([\max(0,m-\delta),m+\delta]\), the closure of the rounding interval. We hold reported shares and unit amounts fixed in the baseline. Integer arithmetic on the original fields verifies the strict subset inequalities for every positive cell, even with an auxiliary upper endpoint of one day. This supplies the interior approximation for the open endpoints. The baseline leaves the last bin unbounded.
+
+A six-place average need not come from a clock that records each event to six places. In Table~\ref{tab:f6-stress}, the clock experiment increases the error radius of every mean to \(1+\delta\) milliseconds. The joint experiment also lets each timing quantity, positive price quantity and conditional dollar amount per share vary by \(\delta\) in its own units, subject to nonnegativity. Zero price classes stay empty. This exercise keeps the reported timing bins as constraints. It allows perturbations of the reported means, without modeling arbitrary reassignment of executions across bin boundaries.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\belowcaptionskip}{4bp}
+\renewcommand{\arraystretch}{1.16}
+\caption{IBBD bounds with uncertainty in reported means and amounts}\label{tab:f6-stress}
+\setlength{\tabcolsep}{2bp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\hline
+& \multicolumn{2}{c}{Clock only} & \multicolumn{5}{c}{Joint perturbation} \\
+Month & Low & Cash low & Mix high & Low & High & Cash low & Cash high \\
+\hline
+% begin stress
+Aug & \(62.38\) & \(0.380\) & \(50.25\) & \(62.19\) & \(94.94\) & \(0.364\) & \(12.478\) \\
+Sep & \(59.90\) & \(0.511\) & \(45.35\) & \(59.54\) & \(92.42\) & \(0.493\) & \(8.651\) \\
+Oct & \(64.30\) & \(0.810\) & \(46.72\) & \(64.14\) & \(93.19\) & \(0.796\) & \(9.388\) \\
+% end stress
+\hline
+\end{tabular*}
+\par\vspace{5bp}
+\begin{minipage}{\linewidth}
+Low and High refer to the percentage of late shares outside the quote. Cash is in millions of dollars at \(\Gamma=4\). The joint columns give conservative outer bounds, including an upper bound on the perturbed benchmark.
+\end{minipage}
+\end{table}
+
+\Needspace{5\baselineskip}
+For the last comparison we allow the composition benchmark to move with the quantities. In each cell its outside fraction is at most the upper outside quantity divided by that quantity plus the lower quantities of both other classes. We multiply by the upper late volume, sum and divide by the sum of the lower late volumes. The smallest gap between the two conservative bounds still exceeds eleven percentage points.
+
+For the six other reporting codes, the receiving-entity and away-venue quantities sum to the timing total. In view of the duplication at IBBD, we make no attribution to execution venues. Two additional checks give screens with which to assess the dependence on the reported cells.
+
+Let \(S_c\) be the cell's net shortfall and \(Q_c,E_c\) the reported average quoted and effective spreads. At common weights and benchmark, \(t_c(Q_c-E_c)+2S_c\) should vanish. Holding quantities fixed, the four rounded averages permit an absolute residual of \(2\delta(t_c+i_c+w_c)\), where \(i_c\) counts improved shares. The test flags 197, 182 and 267 IBBD cells, respectively, and none in the other reports. A further diagnostic compares executed shares with the reported covered-order quantity. The former exceeds the latter in 43,654 cells across the panel, including 43,622 at IBBD. We use these discrepancies to define exclusions. The files do not identify their cause.
+
+\input{clock_results.tex}
+
+\subsection{Which cells carry the result?}
+
+Table~\ref{tab:f6-groups} shows why a count comparison and a dollar comparison answer different questions. In the bands below \$20,000, each month still exhibits a positive excess outside fraction. Each dollar interval, however, admits net improvement. At and above \$20,000 the lower bound on late shortfall is positive each month. Because the two size groups partition the cells, their dollar floors add exactly before rounding.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\belowcaptionskip}{4bp}
+\renewcommand{\arraystretch}{1.16}
+\caption{IBBD one-second bounds by sample and tail treatment}\label{tab:f6-groups}
+\setlength{\tabcolsep}{2bp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\hline
+& \multicolumn{3}{c}{Lower bound less Mix (pp)} & \multicolumn{3}{c}{Cash floor (\$m)} \\
+Cell selection & Aug & Sep & Oct & Aug & Sep & Oct \\
+\hline
+% begin groups
+All cells & \(12.30\) & \(14.73\) & \(17.75\) & \(0.405\) & \(0.536\) & \(0.836\) \\
+Below \$20,000 & \(9.85\) & \(5.38\) & \(8.57\) & \(-0.420\) & \(-0.394\) & \(-0.541\) \\
+At least \$20,000 & \(12.81\) & \(17.12\) & \(19.75\) & \(0.825\) & \(0.930\) & \(1.378\) \\
+Round lot & \(12.33\) & \(14.77\) & \(17.84\) & \(0.584\) & \(0.697\) & \(1.122\) \\
+Other lot flags & \(1.72\) & \(1.63\) & \(0.36\) & \(-0.179\) & \(-0.162\) & \(-0.286\) \\
+At least 100 orders & \(2.88\) & \(13.82\) & \(14.99\) & \(-1.570\) & \(-0.820\) & \(-0.826\) \\
+Drop top 20 symbols & \(16.74\) & \(15.83\) & \(19.53\) & \(-0.087\) & \(0.401\) & \(0.728\) \\
+Midpoint at least \$5 & \(12.01\) & \(16.86\) & \(19.25\) & \(0.050\) & \(0.266\) & \(0.354\) \\
+Integer margins & \(16.27\) & \(13.76\) & \(18.91\) & \(1.711\) & \(1.054\) & \(1.688\) \\
+Spread check & \(12.28\) & \(14.92\) & \(17.95\) & \(0.408\) & \(0.548\) & \(0.840\) \\
+Both checks & \(11.69\) & \(14.29\) & \(17.51\) & \(0.563\) & \(0.549\) & \(1.125\) \\
+No five-minute tail & \(13.53\) & \(15.25\) & \(18.61\) & \(0.701\) & \(0.646\) & \(0.832\) \\
+One-day cap & \(12.30\) & \(14.73\) & \(17.76\) & \(0.405\) & \(0.536\) & \(0.836\) \\
+% end groups
+\hline
+\end{tabular*}
+\par\vspace{5bp}
+\begin{minipage}{\linewidth}
+Each selection has its own late-volume denominator and Mix. Cash uses \(\Gamma=4\). The last row keeps all cells and caps the time of every execution at 24 hours.
+\end{minipage}
+\end{table}
+
+\Needspace{6\baselineskip}
+The order-count screen uses covered orders per cell. The top 20 symbols are ranked within month by late shares. The midpoint screen uses the reported average midpoint. Integer margins require whole numbers in all eight timing and three price quantities. The spread check drops cells above the residual tolerance. Both checks also require executed volume at or below the covered-order quantity. That combined sample retains between \(89.3\%\) and \(93.0\%\) of IBBD late volume.
+
+Among the selections in Table~\ref{tab:f6-groups}, cells with at least 100 covered orders have the lowest dollar floor each month. Their lower bound is negative in all three months. Dropping the top 20 symbols also costs the positive sign in August. In contrast, excluding every cell with any execution at five minutes or later preserves a positive floor in all months. Capping all times at one day changes the lower outside percentage by less than 0.001 percentage points and the dollar floor by less than \$63 in each month.
+
+\input{screen_results.tex}
+
+\subsection{Moving the cutoff}
+
+One second is the only reported cutoff at which the full IBBD sample shows both a strictly positive lower excess count and a strictly positive dollar floor at \(\Gamma=4\) in every month. Table~\ref{tab:f6-horizon} displays all seven cuts. At ten seconds the minimum excess count stays positive throughout, while the cash floor falls below zero in August and September. At five minutes the October dollar floor remains positive even though the outside count can fall below Mix.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\belowcaptionskip}{4bp}
+\renewcommand{\arraystretch}{1.16}
+\caption{IBBD lower bounds at every reported timing boundary}\label{tab:f6-horizon}
+\setlength{\tabcolsep}{2bp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\hline
+& \multicolumn{3}{c}{Excess (thousand shares)} & \multicolumn{3}{c}{Cash floor (\$ thousands)} \\
+Cutoff & Aug & Sep & Oct & Aug & Sep & Oct \\
+\hline
+% begin horizon
+0.1 ms & \(-0.06\) & \(-3.80\) & \(-0.44\) & \(-9419\) & \(-9872\) & \(-10852\) \\
+1 ms & \(-12.76\) & \(-27.41\) & \(-12.69\) & \(-9423\) & \(-9875\) & \(-10853\) \\
+10 ms & \(-37483.68\) & \(-35039.40\) & \(-40145.07\) & \(-13097\) & \(-12251\) & \(-13468\) \\
+1 s & \(31178.68\) & \(31929.91\) & \(44141.37\) & \(405\) & \(536\) & \(836\) \\
+10 s & \(691.89\) & \(779.08\) & \(510.40\) & \(-214\) & \(-148\) & \(14\) \\
+30 s & \(278.05\) & \(155.85\) & \(-216.08\) & \(-116\) & \(-89\) & \(19\) \\
+5 min & \(141.70\) & \(21.36\) & \(-62.96\) & \(-10\) & \(-16\) & \(24\) \\
+% end horizon
+\hline
+\end{tabular*}
+\par\vspace{5bp}
+\begin{minipage}{\linewidth}
+Excess is the minimum late outside count less the Mix count at that cutoff. Cash uses \(\Gamma=4\). The optimization is separate at each boundary.
+\end{minipage}
+\end{table}
+
+\Needspace{10\baselineskip}
+\paragraph{One score at two cutoffs.}
+Consider the sum of the one- and ten-second shortfalls. A share waiting ten seconds counts twice, so this score measures exposure at two horizons. The sum is in dollars, but it would overcount actual transfers. At \(\Gamma=4\), adding the two unrounded floors in Table~\ref{tab:f6-horizon} gives \(\$190{,}857\), \(\$388{,}168\) and \(\$850{,}438\) to the nearest dollar. Requiring the improved shares to satisfy their common time budget via \eqref{eq:f6-cert} raises these lower bounds to \(\$308{,}953\), \(\$452{,}336\) and \(\$913{,}682\). In August, at \(\Gamma=4.25\), the separate floors sum to \(-\$68{,}586\) while the common budget requires at least \(\$55{,}262\), rounded. We chose this last ratio after examining the data to illustrate a sign change. The full program in Theorem~\ref{thm:f6-multi} may tighten the bound further.
+
+\paragraph{Interpretation.}
+The late shares in the same stock and size band can come from orders with different instructions or from different fills of a single order. Changes in quotes between receipt and execution can also put a fill outside the receipt-time quote. The bounds leave these mechanisms unresolved. A causal estimate of the cost of waiting would require a counterfactual execution policy and information about how orders and prices would respond. A compliance finding would require the applicable order and market circumstances. Our calculations concern the joint distribution compatible with the selected disclosures.

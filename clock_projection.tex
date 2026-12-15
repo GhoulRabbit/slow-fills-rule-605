@@ -1,0 +1,55 @@
+\subsection{What if the two clocks disagree?}\label{sec:f6-replace}
+
+Suppose a share took ten seconds to execute. Its full wait enters the time histogram. If a separate calculation feeds zero into the price-class mean, the reported budget for placing shares late can be too small. Raising every class mean by a fixed tolerance misses an important restriction on this example. To release ten share-seconds of budget by changing a single share, there must be a wait that long available to change.
+
+We keep the histogram, price classes and amounts fixed. For this experiment let \(u_h=H<\infty\), with \eqref{eq:f6-strict} at that cap. Call the wait that places a share in the histogram its actual wait. In each class \(s\), up to \(d_s\in[0,q_s]\) shares can contribute a different wait to the reported mean. We examine two rules. Under \emph{replacement}, each such contribution lies anywhere in \([0,H]\). Under \emph{understatement}, it lies between zero and the actual wait. Selection can depend on class, bin and actual wait. A marked share may contribute its true wait, so we may mark exactly \(d_s\). These models ask how much of a failure to match the two calculations the inference can tolerate.
+
+Write \(n_s=q_s-d_s\). Define
+\[
+  v_s=[y_s-d_s]_+,\qquad w_s=[n_s-y_s]_+.
+\]
+At least \(v_s\) unmarked shares execute late and at least \(w_s\) unmarked shares execute early. Let
+\begin{align*}
+ p_d(S)&=L_{\ee}\big(n(S)-v(S)\big)+L_{\ddel}\big(v(S)\big),\\
+ r_d(S)&=H d(S)+U_{\ee}\big(w(S)\big)+U_{\ddel}\big(n(S)-w(S)\big).
+\end{align*}
+For understatement set \(r_d(S)=U_{\ee}(q(S)-y(S))+U_{\ddel}(y(S))\) instead.
+
+\begin{theorem}[Errors in the conditional clocks]\label{thm:f6-replace}
+For either rule, the closure of the feasible late volumes consists exactly of the vectors satisfying \eqref{eq:f6-mass} and
+\[
+             p_d(S)\le\beta(S),\qquad r_d(S)\ge\alpha(S)
+                   \qquad(S\subseteq\cls).
+\]
+With three classes this set is again a plane section of a box. The opposite endpoints and the dollar bounds in Theorems~\ref{thm:f6-box} and~\ref{thm:f6-cash} remain sharp with the new intervals.
+\end{theorem}
+
+\begin{proof}
+For the least reported time give marked shares zero. Among unmarked shares move as much volume as possible from late to early by exchanging marks within the same class. Every early wait is at most every late wait. The unmarked late demand falls to \(v_s\), which gives the lower bound \(p_d\). For the greatest reported time under replacement give all marks \(H\) and transfer marks to the early side first. The unmarked early demand falls to \(w_s\). Under understatement retain all actual waits for this maximum.
+
+These choices work simultaneously for the level sets in \eqref{eq:f6-support}. Assign the unmarked volumes of negative-coefficient classes from the left on each line, with the fewest unmarked late shares just described. Assign the unmarked volumes of positive-coefficient classes from the right with the fewest unmarked early shares. Under understatement assign the entire positive classes from the right. In each class its demands fit within its prescribed early and late volumes. Consequently the two ends never overlap. Fill the remaining spaces with the remaining demands, including the marks with reports fixed at zero or \(H\). Use the coefficient order of Proposition~\ref{prop:f6-budgets} at each end.
+
+Splitting each allocation entry into marked and unmarked parts gives a compact convex set in the closed problem. The total reported wait on a marked part lies between zero and \(H\) times its volume, or between zero and its actual total under understatement. Both conditions are linear. The support comparison and separation used in Proposition~\ref{prop:f6-budgets} now apply with \(p_d,r_d\). To approach open bin endpoints, mark the fraction \(d_s/q_s\) of every occupied entry in the interior allocation of Lemma~\ref{lem:f6-interior}, reporting all its waits truthfully. Mixing with this allocation puts each occupied part inside its actual bin and preserves the reporting restrictions.
+
+Finally, fix \(j\in\ee,k\in\ddel\) and put \(a=\ell_k-\ell_j\). Substituting \eqref{eq:f6-hinge}, the lower-time tests at this pair reduce to
+\[
+   \sum_s [a[y_s-d_s]_+ - z_s]_+ \le P_{jk},
+   \qquad z_s=\beta_s-\ell_j n_s.
+\]
+Indeed the most restrictive subset collects the positive terms. Using
+\([a[x]_+-z]_+=[-z]_++[ax-[z]_+]_+\) gives the equivalent bounds
+\[
+ y(S)\le d(S)+
+ \frac{P_{jk}-\sum_s[-z_s]_++\sum_{s\in S}[z_s]_+}{a}
+ \qquad(S\subseteq\cls).
+\]
+For the upper-time tests under replacement put \(b=u_k-u_j\) and \(z'_s=u_kn_s+Hd_s-\alpha_s\). The same calculation with \(n_s-y_s\) gives
+\[
+ y(S)\ge n(S)-
+ \frac{R_{jk}-\sum_s[-z'_s]_++\sum_{s\in S}[z'_s]_+}{b}.
+\]
+For understatement use this last display with \(n=q,d=0\). Intersect over pairs and impose the mass restrictions. These are ordinary bounds on subset sums, so the three-class and dollar arguments apply unchanged.
+\end{proof}
+
+\paragraph{Why the denominator matters.}
+Return to the opening example with a cap of six seconds. Mark up to \(0.1\) share in each class. Among \(I,A\) at most \(1.1\) unmarked shares can be late by the same two-share-second budget. Thus \(y_W\ge0.7\). To attain equality, put \(0.2\) improved shares at time 1 and \(0.3\) at time 2, and put \(0.8\) at-quote shares at time 2. In each class report zero for \(0.1\) share at time 2. Put \(0.7\) outside shares at \(22/7\) and all remaining mass at zero. This works under either rule. If instead all \(0.3\) marks can go to \(I\), move \(0.2\) of its early mass to time 2 and mark it, return \(0.1\) of \(A\) to zero, and put \(0.6\) of \(W\) at \(11/3\). Report all \(A,W\) times truthfully. The bound then falls to \(0.6\).

@@ -1,0 +1,33 @@
+\paragraph{Where the dollar bound comes from.}
+The order-size and order-count splits interact. Among cells in bands of at least \$20,000, take those with fewer than 100 covered orders. In August, September and October these cells represent \(52.33\%\), \(52.66\%\) and \(54.19\%\) of late volume. Their contributions to the fourfold floor are \(\$2.098\), \(\$1.516\) and \(\$1.914\) million. The remaining cells contribute \(-\$1.693\), \(-\$0.981\) and \(-\$1.078\) million. Thus a relatively small number of orders in a cell can account for substantial executed volume. This distinction matters when an analyst excludes cells on order counts alone.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\belowcaptionskip}{4bp}
+\renewcommand{\arraystretch}{1.16}
+\caption{Which October cells change the sign at \(\Gamma=5\)?}\label{tab:f6-selection}
+\setlength{\tabcolsep}{2bp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\hline
+Selection & Retained & Two bins & Eight bins & Increase\\
+\hline
+% begin selection
+All cells & \(100.00\) & \(-109067\) & \(106831\) & \(215898\) \\
+Both checks & \(91.28\) & \(279585\) & \(470293\) & \(190708\) \\
+Midpoint at least \$5 & \(66.27\) & \(-528890\) & \(-331767\) & \(197123\) \\
+At least 100 orders & \(32.43\) & \(-1363062\) & \(-1246959\) & \(116103\) \\
+Drop 20 by late volume & \(77.62\) & \(-92408\) & \(106320\) & \(198728\) \\
+Drop lowest two-bin term & \(97.55\) & \(-10666\) & \(203504\) & \(214170\) \\
+Drop highest full term & \(99.52\) & \(-212983\) & \(2598\) & \(215581\) \\
+Drop top five full terms & \(97.85\) & \(-422990\) & \(-211097\) & \(211893\) \\
+% end selection
+\hline
+\end{tabular*}
+\par\vspace{5bp}
+\begin{minipage}{\linewidth}
+Retained is the percentage of IBBD late volume left after each selection. Dollar columns use the one-second cut. Increase is the difference of the floors before rounding. The last three rows rank symbols by their contribution to the indicated floor, adding across all cells of a symbol. Full refers to eight bins.
+\end{minipage}
+\end{table}
+
+\Needspace{5\baselineskip}
+Table~\ref{tab:f6-selection} returns to the fivefold comparison in October. Dropping any one symbol still leaves the two-bin floor negative and the eight-bin floor positive. The most adverse single deletion for the first test removes SOXL, and for the second it removes NVAX. Excluding the five largest positive contributors to the eight-bin floor suffices to make both floors negative. The two reconciliation checks leave both positive, while the midpoint screen leaves both negative. Retaining the full histogram tightens the dollar bound throughout. Whether that gain settles the sign depends on the cells retained.

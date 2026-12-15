@@ -1,0 +1,70 @@
+Python 3.12.14, NumPy 2.3.5, SciPy 1.15.3
+HiGHS dual simplex, ten objectives per cell-threshold pair, seed 605142
+HiGHS mass tolerance 2e-07 + 2e-10 * cell volume, including solver error
+Exact versus formula tolerance: 2e-8 + 2e-14 * cell volume in shares
+Synthetic and boundary LPs passed
+CRFN202608 rows 64946 positive 64918 location-mismatch 0 both-equal-total 0 LP-cells 10
+CRFN202609 rows 67369 positive 67327 location-mismatch 0 both-equal-total 0 LP-cells 10
+CRFN202610 rows 67916 positive 67869 location-mismatch 0 both-equal-total 0 LP-cells 10
+FIBS202608 rows 87116 positive 87033 location-mismatch 0 both-equal-total 0 LP-cells 9
+FIBS202609 rows 93884 positive 93825 location-mismatch 0 both-equal-total 0 LP-cells 9
+FIBS202610 rows 95574 positive 95508 location-mismatch 0 both-equal-total 0 LP-cells 10
+HOOD202608 rows 66684 positive 66655 location-mismatch 0 both-equal-total 0 LP-cells 10
+HOOD202609 rows 69107 positive 69064 location-mismatch 0 both-equal-total 0 LP-cells 10
+HOOD202610 rows 69660 positive 69613 location-mismatch 0 both-equal-total 0 LP-cells 10
+IBBD202608 rows 60738 positive 60613 location-mismatch 60613 both-equal-total 60613 LP-cells 10
+IBBD202609 rows 57714 positive 57612 location-mismatch 57612 both-equal-total 57612 LP-cells 10
+IBBD202610 rows 57983 positive 57891 location-mismatch 57891 both-equal-total 57891 LP-cells 9
+JNST202608 rows 73900 positive 73856 location-mismatch 0 both-equal-total 0 LP-cells 8
+JNST202609 rows 77629 positive 77574 location-mismatch 0 both-equal-total 0 LP-cells 8
+JNST202610 rows 78488 positive 78436 location-mismatch 0 both-equal-total 0 LP-cells 8
+NFSC202608 rows 91738 positive 91673 location-mismatch 0 both-equal-total 0 LP-cells 10
+NFSC202609 rows 97125 positive 97074 location-mismatch 0 both-equal-total 0 LP-cells 10
+NFSC202610 rows 98063 positive 97998 location-mismatch 0 both-equal-total 0 LP-cells 10
+NITE202608 rows 93150 positive 91463 location-mismatch 0 both-equal-total 0 LP-cells 10
+NITE202609 rows 99685 positive 99583 location-mismatch 0 both-equal-total 0 LP-cells 10
+NITE202610 rows 100790 positive 100753 location-mismatch 0 both-equal-total 0 LP-cells 10
+Counts
+all_market_rows 1669259
+both_equal_total 176116
+boundary_LPs 220
+boundary_cash 176
+boundary_corners 44
+boundary_cuts 22
+exact_LPs 14070
+exact_cells 201
+exact_certificates 14070
+exact_corners 2814
+exact_pivots 12271
+invalid_caps_rejected 4
+location_sum_diff 176116
+outer 234
+positive 1666338
+positive_unbounded_bin 4789
+random_LPs 2340
+random_cash 1872
+random_corners 468
+random_cuts 234
+real_LPs 14070
+real_cash 11256
+real_cells 201
+real_corners 2814
+real_cuts 1407
+real_fractional_cells 125
+real_tail_cells 47
+rejected 1
+table_checks 903
+volume_above_covered 43654
+Maximum absolute discrepancies (shares, except cash in dollars)
+cash 3.49245965e-09
+corner 3.35276127e-08
+limit 0
+marginal 4.47034836e-08
+mass 2.98023224e-08
+oblique 4.47034836e-08
+solver_mass 0.000494363718
+solver_objective 0.00151266158
+PASS. LPs check the closed continuous-share model on the selected cells.
+Integer primal and dual certificates cross-check every empirical LP.
+Empirical opposite-corner identities agree by exact cross multiplication.
+The unbounded-tail interpretation uses the separate strict-feasibility test.

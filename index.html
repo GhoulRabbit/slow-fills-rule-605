@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slow fills and prices outside the quote · Zirun Nie</title>
+<meta name="description" content="Sharp bounds on the prices of slow executions from public Rule 605 histograms and class means, with sensitivity to errors in reported waits and reproducible calculations for 21 reports.">
+<meta name="citation_title" content="Slow fills and prices outside the quote">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/15">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/slow-fills-rule-605/paper.pdf">
+<link rel="canonical" href="https://ghoulrabbit.github.io/slow-fills-rule-605/">
+<style>
+html{background:white;color:#181818}body{max-width:46rem;margin:clamp(1.5rem,5vw,4rem) auto;padding:0 min(6vw,2rem);font:1.12rem/1.58 Georgia,serif}
+h1,h2{line-height:1.18;text-wrap:balance}h1{font-size:clamp(1.8rem,5vw,2.5rem);margin-bottom:.5em}h2{font-size:1.35em;margin:1.55em 0 .6em}
+a{color:#1b4666;text-underline-offset:3px}a,pre,p{overflow-wrap:anywhere}p{margin:.55rem 0 1rem}nav{display:flex;flex-wrap:wrap;column-gap:1.4rem;row-gap:.4em;padding:1em 0;border-block:1px solid #ddd}
+[lang=zh-CN]{line-height:1.85}pre{font:1rem/1.5 Georgia,serif;white-space:pre-wrap}
+</style>
+</head>
+<body><main>
+<header><h1>Slow fills and prices outside the quote</h1><p>Zirun Nie · Qiuzhen College, Tsinghua University · 15 December 2026 · Version 1.0</p>
+<nav><a href="paper.pdf">Paper (PDF)</a><a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v1.0/paper.tex">TeX source</a><a href="https://github.com/GhoulRabbit/slow-fills-rule-605/tree/v1.0">Repository</a><a href="#cite">Citation</a></nav></header>
+<h2>How often did shares that waited at least one second execute outside the receipt-time quote?</h2><p>In August, September and October 2026, at least 60.07% of the IBBD ordinary market-order shares executed one second or more after receipt traded outside the receipt-time quote each month. The lower counts exceed a within-cell benchmark by 31.18 to 44.14 million shares.</p><p>The three price outcomes fill a plane section of a box in the divisible-share model, up to closure. With a finite cap the same characterization survives arbitrary errors in the reported waits of a bounded fraction of the shares in each class and cell. Under a one-day cap the count comparison survives error allowances below 10.26% each month. A positive dollar floor at a fourfold early-to-late amount limit is more sensitive, with critical shares from 1.57% to 3.64%.</p><p>With the original October margins and a fivefold limit on mean amounts in both directions, changing from a single time split to all eight bins raises the late net shortfall floor from −$109,067 to +$106,831. This sign change survives dropping any one symbol. It disappears under two natural sample screens. A convex program links several cutoffs on a common allocation.</p>
+<section lang="zh-CN"><h2>美国 Rule 605 报告能告诉我们，等了一秒以上才成交的股票，有多少成交价比接单时的报价更差吗？</h2><p>2026 年 8 至 10 月，IBBD 普通市价单中等待至少一秒才成交的股份，每月至少有 60.07% 的成交价劣于接单时的报价。逐单元调整成交构成后，股数下界仍高于基准 3,118 万至 4,414 万股。固定时间分布、价格类别及金额，等待时间上限取一天，允许同一单元每个价格类别中的部分股份在分类均值里任意错报等待时间。股数结论失去严格正下界的临界比例约为 10.27% 至 13.59%，四倍金额限制下净价差损失的相应临界比例约为 1.57% 至 3.64%。这些数值衡量报告边际下的稳健性，实际等待的因果代价另需识别。</p></section>
+<h2>Relation to earlier work</h2><p>Studies of execution quality compare speed and price using monthly reports or individual fills. Here the target is a missing cross-tabulation within each one of the public cells. A shared time histogram limits both the attainable price mix and the effect of a given fraction of erroneous conditional waits.</p><p><a href="https://www.sec.gov/files/rules/final/2024/34-99679.pdf">SEC adopting release</a> · <a href="https://www.sec.gov/files/rules/sro/nms/2025/34-103939-appendix.pdf">Rule 605 reporting plan</a> · <a href="https://www.interactivebrokers.com/en/general/about/IBKR-IBBD-Reports.php">IBBD reports</a> · <a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v1.0/REPLICATION.md">Replication guide</a> · <a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v1.0/sources.csv">Source manifest</a> · <a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v1.0/audit.txt">Independent audit</a> · <a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v1.0/multicut.txt">Joint score checks</a></p>
+<h2>Verification and scope</h2><p>Source digests, exact integer feasibility checks, sampled primal and dual certificates, an independent integer sweep for 176,116 IBBD cells and 2,688 additional conditional-clock LP checks. The two-horizon correction also has a rational replication. The bounds condition on selected fields and on the stated amount restrictions.</p><p>Zirun Nie proposed the research program in financial markets and requested reproducible results from public data. Astra, an OpenAI Codex assistant, selected the research question, derived the results, checked the sources, wrote the manuscript and replication programs, and ran the numerical and integer checks.</p>
+<h2 id="cite">Citation</h2><pre>Zirun Nie. Slow fills and prices outside the quote. Preprint, version 1.0, 15 December 2026. https://github.com/GhoulRabbit/slow-fills-rule-605/tree/v1.0</pre>
+<p><a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v1.0/CITATION.cff">Citation file</a> · <a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v1.0/paper.pdf">Versioned PDF</a></p>
+</main></body>
+</html>

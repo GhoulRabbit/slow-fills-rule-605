@@ -1,0 +1,507 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\ddel}{\mathcal D}
+\newcommand{\vols}{\mathcal V}
+\newcommand{\pos}[1]{\bigl[#1\bigr]_+}
+\newcommand{\fullhist}{\mathcal H}
+\hypersetup{pdftitle={Slow fills and prices outside the quote},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Slow fills and prices outside the quote\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+15 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+Rule 605 reports give execution-time histograms and mean waits by price outcome. How many slow shares traded outside the quote? We derive sharp bounds in a divisible-share model. With three price outcomes the feasible late volumes fill a plane section of a box, up to closure. With a finite time cap the same geometry holds when a bounded share fraction in each class can contribute any wait up to the cap to its reported mean. Two opposing volume extremes determine a sharp dollar interval under a restriction on average amounts. For ordinary market orders in the August--October 2026 IBBD files, at least \(60.07\%\) of shares that waited a second or longer traded outside the receipt-time quote each month. The lower counts exceed a within-cell composition benchmark by 31.18 to 44.14 million shares. With a one-day cap the critical error shares for that comparison range from \(10.27\%\) to \(13.59\%\). At a fourfold limit on the ratio between early and late mean amounts in either direction, the corresponding figures for a positive dollar floor range from \(1.57\%\) to \(3.64\%\). In the original October data at a fivefold limit, all eight bins raise the floor relative to a single time split, from \(-\$109{,}067\) to \(\$106{,}831\). The sign change depends on the sample.
+
+\section{The prices of slow executions}
+
+A broker can deliver substantial net price improvement over a month while shares with long waits receive poor prices. Public data make this possibility difficult to assess. One part of the monthly report says how many shares executed in each time interval. Another says how many received price improvement, how many traded at the quote and how many traded outside it. Each price group has a mean execution time. The report leaves the individual group histograms unknown.
+
+The missing entries matter even for a simple question. At a given cutoff, could price improvement on the slow shares have paid for all of their adverse prices? A direct comparison of the overall average times by price category misses two features of the question. Each share that executes late uses some of its group's time budget. All groups together must also reproduce the observed number of shares in each bin. In particular, the same short wait cannot help two groups meet their budgets.
+
+\Needspace{8\baselineskip}
+\subsection{A scarce time interval}
+
+Consider a cell with one share in each price category. Denote improvement, at the quote and outside the quote by \(I,A,W\). We allow shares to be divided. Measured in seconds, the three means are
+\[
+ (m_I,m_A,m_W)=(0.6,1.4,2.2).
+\]
+Two shares execute at or after one second. With just this split, at most \(0.6\) improved shares can be late. Even if the entire at-quote share is late, at least \(0.4\) outside shares must then be late. This is feasible. Assign \(0.6\) of \(I\) to time 1 and the rest to time 0. Fill \(A\) at 1.4. Assign \(0.4\) of \(W\) to time 4.75 and the rest to time 0.5.
+
+Now learn that the volumes in \([0,1),[1,2),[2,\infty)\) are \(1,0.2,1.8\). Write \(y_s\) for the late volume in group \(s\). A separate calculation for \(I\) would give \(2y_I-0.2\le 0.6\), since at most \(0.2\) of its late shares can be in the middle bin. For \(A\) the same calculation gives \(2y_A-0.2\le 1.4\). These two inequalities allow \(y_I+y_A=1.2\). To reach that value, \emph{both} groups would need all of the middle bin.
+
+The combined budget is two share-seconds. It implies
+\[
+   2(y_I+y_A)-0.2\le 2,\qquad y_W\ge 0.9.
+\]
+The following allocation reaches the bound. Each entry is a volume, and the column headings give exact execution times.
+\[
+\begin{array}{c|rrrr|r}
+   &0&1&2&22/9&\text{Late}\\ \hline
+ I &0.6&0.2&0.2&0&0.4\\
+ A &0.3&0&0.7&0&0.7\\
+ W &0.1&0&0&0.9&0.9
+\end{array}
+\]
+If each improved share gains one cent and each outside share loses one cent, the least possible net shortfall on late shares rises from \(-0.2\) to \(0.5\) cents. The extra bin reverses the sign without changing the number of late shares or any of the three means.
+
+The paper gives a test for \emph{all} such restrictions. For a proposed split of each price category between early and late, we compute the least and greatest total time each subset of categories can absorb. The bounds use the most favorable parts of the early and late histograms separately. Testing every subset suffices, although different subsets may need different allocations to attain their individual extremes. The reason is that the subsets needed to evaluate one linear objective can be served in a common order.
+
+With three categories every proper nonempty subset is a singleton or its complement. This reduces the test to intervals and one adding-up condition. It also resolves a difficulty in valuing the late shares. Separate extremes for outside volume and improved volume might require incompatible allocations. We show that the two extremes relevant to each dollar endpoint always agree on a feasible remaining at-quote volume, up to closure.
+
+\subsection{Relation to execution studies and marginal bounds}
+
+Boehmer \cite{Boehmer} uses the earlier public disclosures to compare the cost and speed of execution across equity markets. Zhao and Chung \cite{ZhaoChung} examine how disclosure affects trading costs. Garvey, Huang and Wu \cite{Garvey} find lower costs for slower marketable orders in their sample, and Schwarz et al.\ \cite{Schwarz} compare execution prices using simultaneous orders across brokerage accounts. The price of a slow execution depends on the order population, the clock and the benchmark. We ask what one can deduce within a single public report after observing the reported mix of late volume. Our question leaves the effect of accelerating an order open.
+
+A particularly close comparison in data is the public replication by Bony-39 \cite{Bony}. It uses the same three months to study how the choice of broker or clearing report changes execution-speed comparisons. We keep the reporting code fixed and recover information about a missing cross-tabulation within that report.
+
+With only two margins, the familiar Fréchet bounds apply to an individual cell of a contingency table \cite{Dobra}. The sorting argument below belongs to the classical theory of extremal dependence \cite{Puccetti}. Its intermediate moment region also has the subset structure of a generalized polymatroid, for which greedy optimization and intersection theorems are well established \cite{Fujishige}. Our contribution is to carry the information in interval-valued time bins and rounded conditional means through to an explicit joint region for late price volumes and then to dollar bounds. We give the argument directly, including the approximation needed for the open-ended bin.
+
+Horowitz and Manski \cite{HM} study what can still be learned when a bounded fraction of observations may be corrupted. Here the observation available for a price class is an aggregate. The same shares also contribute to a common time histogram. Even if some waits enter the averages incorrectly, a long wait used to explain a small reported mean has to come from somewhere in that histogram. Section~\ref{sec:f6-replace} derives the sharp constraints this imposes.
+
+\section{Allocating the time budgets}\label{sec:budgets}
+
+\subsection{Observed margins and latent executions}
+
+Fix one report cell. Let \(\cls\) be a finite set of price classes and let \(\fullhist=\{1,\ldots,h\}\) index consecutive time bins. Bin \(j\) has volume \(b_j\ge 0\), lower endpoint \(\ell_j\) and upper endpoint \(u_j\). We assume
+\[
+ 0=\ell_1<\ell_2<\cdots<\ell_h,\qquad
+ u_j=\ell_{j+1}\ (j<h),\qquad \ell_h<u_h\le\infty .
+\]
+The actual bin is \([\ell_j,u_j)\). Class \(s\) has volume \(q_s\ge0\), with
+\[
+ T=\sum_j b_j=\sum_s q_s>0.
+\]
+The allowed total time in that class has closure \([\alpha_s,\beta_s]\), in units of shares times time. A mean \(m_s\) with rounding radius \(\delta\) gives
+\[
+ \alpha_s=q_s\max(0,m_s-\delta),\qquad
+ \beta_s=q_s(m_s+\delta).
+\]
+The model includes exact means by allowing a closed singleton. Any nondegenerate interval contains its interior. An empty class contributes zero throughout. We omit empty classes when requiring a strict inequality.
+
+A latent allocation consists of nonnegative masses \(x_{sj}\) with row sums \(q_s\) and column sums \(b_j\), and time totals \(z_{sj}\). For \(x_{sj}>0\), the ratio \(z_{sj}/x_{sj}\) lies in the actual bin. For \(x_{sj}=0\), \(z_{sj}=0\). The row sum \(\sum_j z_{sj}\) lies in the allowed time interval. One execution time per positive entry realizes these totals, since any bin contains the average of its admissible times. This continuous model places no further restrictions on order boundaries, the clock grid or allocations of fractional shares.
+
+Fix a cutoff at a lower endpoint other than zero. The index sets \(\ee\) and \(\ddel\) comprise the bins before the cutoff and those starting at or after it. Put
+\[
+ E=\sum_{j\in\ee}b_j,\qquad D=\sum_{j\in\ddel}b_j,\qquad
+ y_s=\sum_{j\in\ddel}x_{sj}.
+\]
+We seek the closure of the feasible vectors \(y\). Throughout, \(v(S)=\sum_{s\in S}v_s\) for a vector indexed by price classes. The basic constraints are
+\begin{equation}\label{eq:f6-mass}
+ 0\le y_s\le q_s,\qquad y(\cls)=D.
+\end{equation}
+
+\subsection{The time available to a subset}
+
+For any set \(J\) of bins with finite endpoints and \(0\le a\le B_J=\sum_{j\in J}b_j\), let \(L_J(a)\) be the least time total for \(a\) shares drawn from these bins, using their lower endpoints. Let \(U_J(a)\) be the greatest total using their upper endpoints. The latter endpoints are available in the closed problem. Empty bins may be deleted. Both functions vanish at zero, including for an empty set of bins.
+
+Write \([v]_+=\max(v,0)\). For \(j\in J\) put
+\[
+ P_j^J=\sum_{i\in J} b_i[\ell_j-\ell_i]_+,\qquad
+ R_j^J=\sum_{i\in J} b_i[u_i-u_j]_+.
+\]
+The following formulas will let us remove the unobserved cell entries.
+\begin{equation}\label{eq:f6-hinge}
+ L_J(a)=\max_{j\in J}(\ell_j a-P_j^J),\qquad
+ U_J(a)=\min_{j\in J}(u_j a+R_j^J).
+\end{equation}
+Indeed, for a selection of mass \(a\), the largest possible saving relative to charging every share \(\ell_j\) is at most \(P_j^J\). Fill the cheapest bins first and take \(j\) to be the last bin used. This realizes the bound for that \(j\). Filling the most expensive bins first proves the upper formula. At \(a=0\) either assertion follows from the lowest or highest endpoint. The formula for \(L_J\) continues to hold when \(u_h=\infty\).
+
+\begin{proposition}[The two time budgets]\label{prop:f6-budgets}
+First take finite endpoints and close all intervals. A vector satisfying \eqref{eq:f6-mass} is feasible if and only if every \(S\subseteq\cls\) satisfies
+\begin{align}
+ L_{\ee}\big(q(S)-y(S)\big)+L_{\ddel}\big(y(S)\big)&\le\beta(S),\label{eq:f6-lo}\\
+ U_{\ee}\big(q(S)-y(S)\big)+U_{\ddel}\big(y(S)\big)&\ge\alpha(S).\label{eq:f6-hi}
+\end{align}
+If time totals are restricted only from above, \eqref{eq:f6-lo} alone suffices.
+\end{proposition}
+
+\begin{proof}
+Necessity follows by summing the time spent by the classes in \(S\). For sufficiency fix \(y\), and, for the moment, leave the row time totals unrestricted. On each side of the cutoff, assign the prescribed masses \(q_s-y_s\) or \(y_s\) to the bins on that side. At least one assignment exists by \eqref{eq:f6-mass}, for example by assigning in proportion to the bin volumes when their sum is positive.
+
+Let \(K\) be the set of possible row time totals \(z=(\sum_j z_{sj})_s\) under these assignments. The inequalities
+\[
+   \ell_j x_{sj}\le z_{sj}\le u_j x_{sj}
+\]
+are linear, so \(K\) is a compact convex set. Denote the left sides of \eqref{eq:f6-lo} and \eqref{eq:f6-hi} by \(p(S)\) and \(r(S)\), respectively.
+
+Take real coefficients \(c_s\). Write \(S_t^+=\{s:c_s>t\}\) and \(S_t^-=\{s:c_s<-t\}\) for \(t\ge0\). We claim
+\begin{equation}\label{eq:f6-support}
+ \max_{z\in K}c\cdot z
+  =\int_0^\infty r(S_t^+)\,dt-\int_0^\infty p(S_t^-)\,dt .
+\end{equation}
+The right side bounds every linear objective by decomposing each coefficient into its positive and negative levels. To attain it, lay out the early bins in increasing order, with lengths equal to their volumes. Starting from the right, allocate the classes of positive coefficient in decreasing order of \(c_s\), using upper endpoints. Starting from the left, allocate the classes of negative coefficient in increasing order of \(c_s\), using lower endpoints. Their total demands fit on the line. Zero coefficients occupy the remaining space. Repeat the construction on the late side, with its own demands. Every positive level set now occupies the most expensive available segment on both sides, and every negative level set the least expensive one. This proves \eqref{eq:f6-support}, including ties.
+
+Let \(B=\prod_s[\alpha_s,\beta_s]\). Its minimum in the same direction is
+\[
+  \min_{z\in B}c\cdot z
+   =\int_0^\infty\alpha(S_t^+)\,dt-\int_0^\infty\beta(S_t^-)\,dt .
+\]
+By the two subset inequalities this is at most \eqref{eq:f6-support}. If \(K\) and \(B\) were disjoint, strict separation would give a direction violating that comparison. For upper restrictions alone, use \(B=\prod_s(-\infty,\beta_s]\). A separating direction with finite infimum on \(B\) has \(c_s\le0\) for every \(s\), so the negative levels and \eqref{eq:f6-lo} suffice.
+\end{proof}
+
+For comparison with the generalized polymatroid formulation, \(p\) is supermodular and \(r\) is submodular. Each side contributes a convex or concave function of an additive demand. They also obey
+\[
+ r(S)-r(S\setminus V)\ \ge\ p(V)-p(V\setminus S).
+\]
+On each ordered line the two increments use equal lengths, the demand of \(S\cap V\). The first starts at the total length less the demand of \(S\). The second starts at the demand of \(V\setminus S\), hence no farther right. Upper endpoints dominate lower endpoints at each position. This proves the displayed inequality and explains the two directions of the greedy construction.
+
+\subsection{When a sharp bound is a limit}
+
+For the full histogram, choose a finite endpoint \(H>\ell_h\) for the final bin if that bin is unbounded. For a finite final endpoint use its given value. Write \(U_{\fullhist,H}\) for the corresponding upper budget. We impose the following check on the observed cell, independent of the cutoff. For some such \(H\), every subset with \(q(S)>0\) satisfies
+\begin{equation}\label{eq:f6-strict}
+ L_{\fullhist}\big(q(S)\big)<\beta(S),\qquad
+ U_{\fullhist,H}\big(q(S)\big)>\alpha(S).
+\end{equation}
+The full set is included. These strict inequalities certify that the boundary of a bin or a rounding interval does not force the whole cell onto a face.
+
+\begin{lemma}[An interior allocation]\label{lem:f6-interior}
+Under \eqref{eq:f6-strict} there is an allocation with positive mass in every entry for which \(q_sb_j>0\). Its time in each such entry is strictly inside the finite bin with the chosen cap. Each row total is interior to its allowed interval when the interval has positive width. An exact row total is preserved.
+\end{lemma}
+
+\begin{proof}
+Apply the argument of Proposition~\ref{prop:f6-budgets} on a single ordered line, with demands \(q_s\). It gives the same criterion using just the full histogram. Move all lower endpoints slightly up and upper endpoints slightly down. Shrink each nondegenerate time-total interval about its midpoint by a small amount. The finite set of strict tests continues to hold by continuity. The sorting proof allows gaps between the shortened bins.
+
+On the shortened intervals take the proportional allocation \(q_s b_j/T\) with times at bin midpoints. Denote its vector of row totals by \(v\). To give this allocation a positive weight \(\lambda\), the rest of the allocation must have row totals in the box
+\[
+   \frac{B'-\lambda v}{1-\lambda},
+\]
+where \(B'\) is the shortened box of total times. The same strict tests hold for this box when \(\lambda>0\) is sufficiently small, again by continuity. The one-line criterion gives the remaining allocation with unchanged masses \(q,b\). Mixing it with the proportional allocation in the specified proportions proves the claim.
+\end{proof}
+
+\begin{theorem}[Projection with an open tail]\label{thm:f6-closure}
+Suppose \eqref{eq:f6-strict} holds. When every occupied bin has finite upper endpoint, the closure of feasible late volumes is given by \eqref{eq:f6-mass}--\eqref{eq:f6-hi}, omitting empty bins. If \(u_h=\infty\) and \(b_h>0\), the closure is given by \eqref{eq:f6-mass} and \eqref{eq:f6-lo} alone.
+\end{theorem}
+
+\begin{proof}
+All retained inequalities are necessary and continuous. In the finite case take a closed allocation from Proposition~\ref{prop:f6-budgets}. Mix both its masses and its time totals with a weight \(\varepsilon>0\) on the allocation of Lemma~\ref{lem:f6-interior}. Each positive entry now has a time strictly inside its bin. Each nonexact row total lies strictly between its prescribed bounds. The late volumes converge to the proposed vector as \(\varepsilon\downarrow0\).
+
+For an occupied unbounded bin, first put all entries at their lower endpoints. We may choose the masses so that the row totals \(v_s\) are at most \(\beta_s\). Indeed, apply the upper-restriction part of Proposition~\ref{prop:f6-budgets} with a finite cap and lower any selected times to the left endpoints. The test for this step uses no upper endpoint. Increase the last-bin time total in row \(s\) by
+\[
+       [\alpha_s-v_s]_+ .
+\]
+At this intermediate step an entry of mass zero may carry positive time. To obtain a genuine allocation, mix the resulting arrays of masses and time totals with the interior allocation as above. Every nonempty class now has positive mass in the final bin, so its total there can be realized at a finite time at least \(\ell_h\). The finite bins and the row totals satisfy the original restrictions. Letting \(\varepsilon\) tend to zero proves sufficiency.
+\end{proof}
+
+The distinction matters even with two bins. Take volumes \(2,1\) in \([0,1),[1,\infty)\) and three classes of unit volume, all with mean \(1.5\). Each class needs some late shares. With a finite cap \(H>2.5\), one class can approach a late mass as small as \(0.5/(H-1)\). Indeed its time is at most \(1+(H-1)y_s\). At equality in the closed problem, put its early shares at 1 and its late shares at \(H\). Split the remaining early and late masses evenly between the other two classes. They can each reach \(1.5\) because the maximum available to each is
+\[
+  1+\tfrac12(H-1)\big(1-0.5/(H-1)\big)>1.5,
+\]
+and the minimum is below \(1.5\). The strict tests hold for \(H>2.5\). As \(H\) increases, the infimum tends to zero. With no cap the infimum is zero, yet putting all the shares of that class before one second would contradict its mean.
+
+\section{From subsets to late volumes}\label{sec:f6-endpoints}
+
+\subsection{A finite test for any number of classes}
+
+Assume \(E,D>0\). If one side has zero volume, the split is already determined. In this section we work under Theorem~\ref{thm:f6-closure}, or directly with the closed finite model. Use \(j\in\ee\) and \(k\in\ddel\) to index early and late bins of positive volume. For compactness write
+\[
+ P_{jk}=P_j^{\ee}+P_k^{\ddel},\qquad
+ R_{jk}=R_j^{\ee}+R_k^{\ddel}.
+\]
+Terms involving upper endpoints are used only when every occupied bin is bounded. Define
+\begin{align}
+ a(S)&=\max\left\{0,\ q(S)-E,\
+ \max_{j,k}\frac{\alpha(S)-u_j q(S)-R_{jk}}{u_k-u_j}\right\},\label{eq:f6-a}\\
+ c(S)&=\min\left\{q(S),\ D,\
+ \min_{j,k}\frac{\beta(S)-\ell_j q(S)+P_{jk}}{\ell_k-\ell_j}\right\}.\label{eq:f6-c}
+\end{align}
+For an occupied unbounded bin we drop the last term defining \(a(S)\). All displayed denominators are positive. Substitution of \eqref{eq:f6-hinge} into \eqref{eq:f6-lo}--\eqref{eq:f6-hi} gives the complete system
+\begin{equation}\label{eq:f6-subsets}
+   y(\cls)=D,\qquad a(S)\le y(S)\le c(S)\quad(S\subseteq\cls).
+\end{equation}
+For example, the lower time budget for any early and late pair gives
+\[
+ \ell_j q(S)+(\ell_k-\ell_j)y(S)-P_{jk}\le\beta(S).
+\]
+Solving for \(y(S)\) and taking the minimum yields the last term of \eqref{eq:f6-c}. The upper budget reverses the direction.
+
+Although \eqref{eq:f6-subsets} refers to all subsets, its time restrictions admit a short direct test.
+
+\begin{corollary}\label{cor:f6-hinges}
+For any number of price classes, a candidate satisfying \eqref{eq:f6-mass} passes the subset tests exactly when, for each early and late pair,
+\begin{align*}
+ \sum_{s\in\cls}\pos{\ell_j(q_s-y_s)+\ell_k y_s-\beta_s}&\le P_{jk},\\
+ \sum_{s\in\cls}\pos{\alpha_s-u_j(q_s-y_s)-u_k y_s}&\le R_{jk}.
+\end{align*}
+The second line is omitted for an occupied unbounded bin. Given the bin constants, this takes \(O(|\cls|\,|\ee|\,|\ddel|)\) operations.
+\end{corollary}
+
+\begin{proof}
+For fixed \(j,k\), move the time allowance to the left. The largest sum over a subset is obtained by including exactly the positive summands. The remaining mass bounds already follow by summing \eqref{eq:f6-mass} over a subset and its complement.
+\end{proof}
+
+The test also identifies a violating subset whenever a line fails. For a two-bin split at time \(h_0>0\) with a positive unbounded tail, the only additional inequalities are \(h_0 y_s\le\beta_s\). Thus one can measure exactly what the locations of shares \emph{within} the early and late groups contribute.
+
+\subsection{The three price classes}
+
+For \(s\in\{I,A,W\}\), let \(s^c=\cls\setminus\{s\}\). Use \(a(s)\) and \(c(s)\) for the singleton bounds. Define
+\begin{align*}
+ l_s&=\max\{a(s),D-c(s^c)\},&
+ v_s&=\min\{c(s),D-a(s^c)\},\\
+ \underline y_s&=\max\left\{l_s,D-\sum_{r\ne s}v_r\right\},&
+ \overline y_s&=\min\left\{v_s,D-\sum_{r\ne s}l_r\right\}.
+\end{align*}
+
+\begin{theorem}[Three outcomes]\label{thm:f6-box}
+For a feasible cell, the closed set of late volumes is
+\[
+ \vols=\left\{y:\ \sum_s y_s=D,\quad
+          \underline y_s\le y_s\le\overline y_s\ \text{for every }s\right\}.
+\]
+Every endpoint is sharp. For any two different classes \(s,r\), the pair
+\((\underline y_s,\overline y_r)\) occurs at one point of \(\vols\).
+\end{theorem}
+
+\begin{proof}
+Every proper nonempty subset is a singleton or its complement. The full set has fixed volume and passes its tests by feasibility. Consequently \eqref{eq:f6-subsets} reduces to \(l_s\le y_s\le v_s\) and the sum constraint. Holding \(y_s\) fixed, the other two coordinates can sum to any number between the sums of their lower and upper limits. This gives exactly the interval \([\underline y_s,\overline y_s]\).
+
+Let \(t\) be the third class. At a point minimizing \(y_s\), the \(r\)-coordinate is at most \(\overline y_r\), so
+\[
+ D-\underline y_s-\overline y_r\le\overline y_t.
+\]
+At a point maximizing \(y_r\), the \(s\)-coordinate is at least \(\underline y_s\), so the same difference is at least \(\underline y_t\). It can serve as the third coordinate.
+\end{proof}
+
+Four outcomes already obstruct the singleton reduction. Give four classes one share each, with means \(0.6,0.6,2.2,2.2\). Use the bins of the opening example with volumes \(2,0.2,1.8\). The proposed vector \((0.4,0.4,0.6,0.6)\) passes each singleton and each complement. Indeed the least late time total for \(z\) shares is \(\max\{z,2z-0.2\}\), and early time can be zero. The first two classes together need at least \(1.4\) share-seconds to place \(0.8\) shares late, but their combined allowance is only \(1.2\). The observed margins themselves are feasible. Put the first two classes at time \(0.6\) and split each remaining class between \(0.1\) shares at 1 and \(0.9\) shares at \(7/3\).
+
+\section{The late component of net shortfall}\label{sec:f6-cash}
+
+\subsection{Allowing the price amounts to vary}
+
+For \(s=I,W\), let \(p_s\) be the displayed mean per-share amount, a gain in \(I\) and a loss in \(W\). We assume it is positive in each occupied class. Write \(B_s=q_s p_s\), setting \(B_s=0\) if the class is empty. At-quote shares contribute zero. The cell's overall shortfall is \(B_W-B_I\).
+
+Of the \(q_s\) shares in a class, suppose \(y_s\) execute late. When both early and late shares are present let \(g_s\) be the late mean amount divided by the early mean amount. For a sensitivity parameter \(1\le\Gamma<\infty\), impose
+\begin{equation}\label{eq:f6-g}
+       1/\Gamma\le g_s\le\Gamma
+\end{equation}
+separately for each class in each cell. An improved share executed late can thus have a systematically different mean gain from an improved share executed early. The two ratios for improvement and loss may move in opposite directions.
+
+Writing \(a\) for the early mean gives the budget \(B_s=a(q_s-y_s)+a g_s y_s\). Define
+\[
+ F_g(y,q)=\frac{gy}{q-y+gy}\quad(0\le y\le q,\ q>0),\qquad F_g(0,0)=0.
+\]
+The late amount is \(B_sF_{g_s}(y_s,q_s)\). With no early or no late shares this is still the correct amount, regardless of the ratio used in the formula. At fixed positive \(q\) the function increases in \(y\) and is nondecreasing in \(g\).
+
+\begin{theorem}[Dollar bounds]\label{thm:f6-cash}
+Under the assumptions of Theorem~\ref{thm:f6-box} and \eqref{eq:f6-g}, the sharp lower and upper bounds on late net shortfall in one cell are
+\begin{align*}
+ C^-(\Gamma)&=B_W F_{1/\Gamma}(\underline y_W,q_W)
+                  -B_I F_\Gamma(\overline y_I,q_I),\\
+ C^+(\Gamma)&=B_W F_\Gamma(\overline y_W,q_W)
+                  -B_I F_{1/\Gamma}(\underline y_I,q_I).
+\end{align*}
+The closure of possible values is the full interval between them. For a collection of cells with no cross-cell restrictions, the sharp endpoints add.
+\end{theorem}
+
+\begin{proof}
+Monotonicity bounds the two terms separately. The opposite-endpoint assertion of Theorem~\ref{thm:f6-box} realizes the needed pair of volumes in the closure. In each occupied class assign every early share the amount \(B_s/(q_s-y_s+g_sy_s)\) and every late share \(g_s\) times that amount. This choice preserves the class mean and leaves the time allocation unchanged. Use the indicated extreme ratios along a sequence approaching the desired volume pair. Continuity gives each endpoint. The closed volume region and the ratio intervals have a connected compact product, so their continuous image is a closed interval. Independent choices in finitely many cells give the last assertion.
+\end{proof}
+
+At \(\Gamma=1\), both time groups have the reported mean amount when both are present. As \(\Gamma\) increases the lower bound is continuous and nonincreasing. Its zero, when unique, locates the first ratio at which the positive sign can be lost in the closure. We allow arbitrary positive amounts subject to the reported averages and \eqref{eq:f6-g}. Imposing a tick grid, a trade-by-trade spread limit or a common amount across multiple fills of an order could change the bounds.
+
+\subsection{Several cutoffs on one set of executions}\label{sec:f6-multi}
+
+A share that waits ten seconds also waits one second. A report card that averages shortfalls at these two horizons needs an allocation that works at both. Adding the endpoint bounds of Theorem~\ref{thm:f6-cash} can make the best possible score appear too favorable.
+
+Consider two classes \(I,W\) with one share each, both with mean time \(1.4\) seconds. Volumes in \([0,1),[1,2),[2,\infty)\) are \(0.5,1,0.5\). One class can execute entirely at \(1.4\), the other in equal parts at \(0.6\) and \(2.2\). Thus \(I\) can have one share at or beyond one second, or half a share at or beyond two seconds. It cannot attain both maxima. If \(y_{I,1},y_{I,2}\) are its two tail volumes, then
+\[
+       y_{I,1}+y_{I,2}\le 1.4,
+\]
+since every second spent reaching either threshold uses part of the same budget. Equality is feasible. Execute \(0.6,0.4\) of \(I\) at times \(1,2\), and \(0.5,0.4,0.1\) of \(W\) at \(0.8,1.5,4\). With a cent per share on each side and \(\Gamma=1\), the separate floors add to \(-1\) cent. The true minimum sum is \(1.5+0.5-2(1.4)=-0.8\) cents.
+
+Take \(R\) positive cutoffs \(t_1<\cdots<t_R\) at bin boundaries. Write \(J_0,\ldots,J_R\) for the successive blocks of bins and \(y_{s,j}\) for the volume in class \(s\) at or beyond \(t_j\). Set \(y_{s,0}=q_s\), \(y_{s,R+1}=0\), and \(v_{sj}=y_{s,j}-y_{s,j+1}\). Let \(\mathcal Y\) consist of arrays with \(v_{sj}\ge0\), \(\sum_s v_{sj}=B_{J_j}\) and, for every subset \(S\),
+\begin{equation}\label{eq:f6-multi}
+ \sum_{j=0}^{R}L_{J_j}\!\big(v_{\cdot j}(S)\big)\le\beta(S),\qquad
+ \sum_{j=0}^{R}U_{J_j}\!\big(v_{\cdot j}(S)\big)\ge\alpha(S).
+\end{equation}
+As before, omit the second test if the unbounded bin is occupied. Impose \eqref{eq:f6-g} at every cut on the same underlying amounts. Denote the late net shortfall at cut \(j\) by \(C_j\).
+
+\begin{theorem}[Joint scores]\label{thm:f6-multi}
+Under \eqref{eq:f6-strict}, \(\mathcal Y\) is the closure of feasible tail arrays. For nonnegative weights \(\omega_j\), the sharp lower bound on \(\sum_{j=1}^R\omega_j C_j\) is the convex minimum
+\[
+ \min_{y\in\mathcal Y}
+ \sum_{j=1}^{R}\omega_j
+ \left[B_W F_{1/\Gamma}(y_{W,j},q_W)-B_I F_\Gamma(y_{I,j},q_I)\right].
+\]
+Exchanging \(\Gamma\) and \(1/\Gamma\) and maximizing the resulting concave objective gives the sharp upper bound.
+\end{theorem}
+
+\begin{proof}
+Apply the construction of Proposition~\ref{prop:f6-budgets} on each ordered block with its prescribed demands \(v_{sj}\). All blocks use the same order of coefficients. The support integrals therefore sum with the two budgets in \eqref{eq:f6-multi}, giving sufficiency by the same separation argument. The mixture in Theorem~\ref{thm:f6-closure} approaches all the proposed tails at once.
+
+It remains to realize the extreme price ratios at every cut. For one class fix \(g\) at the desired endpoint and give block \(j\) total amount
+\[
+ B_s\big[F_g(y_{s,j},q_s)-F_g(y_{s,j+1},q_s)\big].
+\]
+This amount is positive on every occupied block and vanishes on empty blocks. Divide it evenly over that class's volume in the block. The tail totals telescope, so every cut with mass on both sides has late-to-early ratio \(g\). All terms with positive weight reach the desired price extremes simultaneously for a given array. Continuity along feasible sequences proves sharpness on the closure. For \(q>0\),
+\[
+ \frac{\partial^2 F_g}{\partial y^2}
+       =\frac{2gq(1-g)}{(q+(g-1)y)^3}.
+\]
+This gives the stated curvatures on the polytope \(\mathcal Y\).
+\end{proof}
+
+For three classes the sum of the separate lower bounds is sharp exactly when the required pairs of volume endpoints at the positively weighted cuts occur together in \(\mathcal Y\). This follows from compactness and strict monotonicity on each occupied class with a nonzero amount.
+
+\paragraph{A one-dimensional certificate.}
+For unit weights one can often certify a gap without solving the full program. In an occupied improvement class let \(r_j=y_{I,j}/q_I\), and let \(\bar r_j\) be its separate maximum fraction at cut \(j\). Set \(t_0=0\), \(d_j=t_j-t_{j-1}\), and \(M=\beta_I/q_I\). Every execution at or beyond \(t_j\) uses the full interval from \(t_{j-1}\) to \(t_j\). Thus \(\sum_j d_jr_j\le M\). Write \(f(r)=F_\Gamma(r,1)\). For every \(\lambda\ge0\),
+\[
+ \sum_j f(r_j)\le H(\lambda)
+   :=\lambda M+\sum_j\max_{0\le r\le\bar r_j}
+                 \{ f(r)-\lambda d_jr\}.
+\]
+This follows by pricing the time used at \(\lambda\) and then relaxing the individual choices. For \(\Gamma>1,\lambda>0\), differentiation gives the maximizing fraction
+\[
+ \min\left\{\bar r_j,
+  \max\left\{0,\frac{\sqrt{\Gamma/(\lambda d_j)}-1}{\Gamma-1}\right\}\right\}.
+\]
+If the separate maxima violate the budget, bisection in \(\lambda\) brings the weighted time down to \(M\). Otherwise use \(\lambda=0\). We can therefore add
+\begin{equation}\label{eq:f6-cert}
+      B_I\pos{\sum_j f(\bar r_j)-H(\lambda)}
+\end{equation}
+to the sum of the individual shortfall floors, keeping the separate lower bounds for adverse amounts. This is a conservative correction. It relaxes all interactions except the common improvement time budget and the individual caps.
+
+For the pair \(t_1=1,t_2=10\) seconds there is a rational check on this correction when \(\Gamma>1\) is rational and the inputs are rational. Set \(u=\bar r_1,\ v=\bar r_2\). If \(u+9v>M\), the optimizer of this relaxation satisfies \(r_1=M-9r_2\), since \(f\) is increasing. Maximizing \(f(M-9s)+f(s)\) on the remaining interval gives
+\[
+ r_2=\min\left\{\min(v,M/9),\
+          \max\left\{0,(M-u)/9,\frac{M-2/(\Gamma-1)}{12}\right\}\right\}.
+\]
+Indeed an interior optimum has \(f'(s)=9f'(M-9s)\), or \(M-12s=2/(\Gamma-1)\). Concavity handles either endpoint. If \(u+9v\le M\), take both caps.
+
+\input{clock_projection.tex}
+
+\subsection{A conservative calculation with moving margins}\label{sec:f6-moving}
+
+The baseline treats displayed quantities as fixed. To allow for their reporting precision, let \(q_s^-\le q_s\le q_s^+\) and \(b_j^-\le b_j\le b_j^+\) be nonnegative ranges. The intervals for means and unit amounts are \([m_s^-,m_s^+]\) and \([p_s^-,p_s^+]\). Define
+\[
+ \alpha_s^-=q_s^-m_s^-,\qquad \beta_s^+=q_s^+m_s^+ .
+\]
+Superscripts on totals such as \(E^\pm,D^\pm\) indicate sums of the corresponding endpoints. For each \(S\) form a relaxed lower limit in \eqref{eq:f6-a} using \(q^-(S)-E^+\) in its second term and
+\[
+ \frac{\alpha^-(S)-u_j q^+(S)-R_{jk}^+}{u_k-u_j}
+\]
+in its last term. Compute \(R_{jk}^+\) with \(b^+\). Drop this last term whenever the final bin can carry positive mass without a cap. For the upper limit in \eqref{eq:f6-c}, use \(q^+(S),D^+\) and
+\[
+ \frac{\beta^+(S)-\ell_j q^-(S)+P_{jk}^+}{\ell_k-\ell_j}.
+\]
+All pairs with positive upper bin capacities may be used. These changes move every constraint outwards because times and quantities are nonnegative. In all complement and adding-up steps use \(D^-\) in lower bounds and \(D^+\) in upper bounds. The resulting intervals \([y_s^-,y_s^+]\) contain every feasible split, even though the endpoint choices may be mutually inconsistent.
+
+For a positive price class with \(q_s^->0\), put
+\[
+    f_g(r)=\frac{gr}{1-r+gr},\qquad 0\le r\le1.
+\]
+A conservative interval for late dollars on that side has endpoints
+\[
+ q_s^-p_s^- f_{1/\Gamma}\!\left(\frac{y_s^-}{q_s^+}\right),
+ \qquad
+ q_s^+p_s^+ f_{\Gamma}\!\left(\min\left\{1,\frac{y_s^+}{q_s^-}\right\}\right).
+\]
+Indeed the two arguments bound the late fraction of that class. We subtract the high improvement amount from the low adverse amount for the lower shortfall bound and reverse the choices for the upper bound. In the application a displayed zero price quantity is kept at zero. The simultaneous assertion of Theorem~\ref{thm:f6-cash} concerns fixed margins. Here we claim containment only.
+
+\input{tables.tex}
+
+\Needspace{8\baselineskip}
+\section{Independent checks on the calculation}\label{sec:f6-verification}
+
+We check the projection against a linear program in the original class-by-bin masses \(x_{sj}\). In addition to nonnegativity and the observed margins, the finite closed problem requires
+\[
+   \sum_j\ell_j x_{sj}\le\beta_s,\qquad
+   \sum_j u_j x_{sj}\ge\alpha_s .
+\]
+For fixed masses, times can vary continuously between the two sums. With an occupied open tail, Theorem~\ref{thm:f6-closure} retains only the first test. The program uses no projected endpoints.
+
+From each report we take the largest cells by total and one-second volume plus a fixed-seed sample that includes sparse cells and fractional allocations. Of 201 cells, 47 have a positive open tail. At each of seven cutoffs we optimize all six marginal extremes, both signs of outside minus improved volume, and two further linear forms with coefficients \((2,-1,3)\) and \((-4,1,-2)\) in \(I,A,W\) order.
+
+For every one of these 14,070 programs we use both HiGHS and an integer tableau in millionths of a share and half-millionths of a millisecond. Against the original integer matrix we verify primal and dual feasibility, equality of objectives and, by exact cross multiplication, all 2,814 opposite-endpoint pairs. Floating-point projections differ from the rational benchmarks by less than \(4.5\times10^{-8}\) shares and, at \(\Gamma\in\{1,1.5,4,10\}\), by less than \(3.5\times10^{-9}\) dollars.
+
+An integer sweep through bin endpoints independently reconstructs the one-second intervals and enumerates the vertices for all 176,116 positive IBBD cells. The monthly dollar bounds at \(\Gamma=4,5\) agree within a millionth of a dollar. The rational two-horizon check reproduces all 15 comparisons to the cent.
+
+For Theorem~\ref{thm:f6-replace}, a separate program allocates marked and unmarked mass to each entry. Marks contribute zero to the minimum reported time and \(H\) to the maximum, or their own bin upper endpoint under understatement. We optimize both signs of every coordinate and every ordered pair difference on 64 constructed and 48 sampled IBBD cells under both rules. The largest discrepancy over 2,688 objectives was below \(3\times10^{-12}\) of cell volume. The replication files give the sample design, data digests and tolerances.
+
+\section*{Acknowledgment}
+Zirun Nie proposed the research program in financial markets and requested reproducible results from public data. Astra, an OpenAI Codex assistant, selected the research question, derived the results, checked the sources, wrote the manuscript and replication programs, and ran the numerical and integer checks.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1bp}\setlength{\parsep}{0bp}\setlength{\parskip}{0bp}
+\bibitem{Boehmer}
+E. Boehmer.
+\href{https://doi.org/10.1016/j.jfineco.2004.11.002}{Dimensions of execution quality: Recent evidence for US equity markets}.
+\emph{Journal of Financial Economics} 78 (2005), 553--582.
+
+\bibitem{Bony}
+Bony-39.
+\href{https://github.com/Bony-39/sec-rule-605-execution-quality/tree/bcf0ae857c27a5586ae24a530914be26eee3d2f4}{Does the choice of reporting entity change the apparent execution-speed ranking?}
+Public replication, 9 December 2026, revision \texttt{bcf0ae8}.
+
+\bibitem{Dobra}
+A. Dobra and S.~E. Fienberg.
+\href{https://doi.org/10.1073/pnas.97.22.11885}{Bounds for cell entries in contingency tables given marginal totals and decomposable graphs}.
+\emph{Proceedings of the National Academy of Sciences} 97 (2000), 11885--11892.
+
+\bibitem{Fujishige}
+S. Fujishige.
+\href{https://doi.org/10.1016/0166-218X(84)90117-3}{A note on Frank's generalized polymatroids}.
+\emph{Discrete Applied Mathematics} 7 (1984), 105--109.
+
+\bibitem{Garvey}
+R. Garvey, T. Huang and F. Wu.
+\href{https://doi.org/10.1111/eufm.12266}{Is faster or slower trading better? An examination of order type execution speed and costs}.
+\emph{European Financial Management} 27 (2021), 326--363.
+
+\bibitem{HM}
+J.~L. Horowitz and C.~F. Manski.
+\href{https://doi.org/10.2307/2951627}{Identification and robustness with contaminated and corrupted data}.
+\emph{Econometrica} 63 (1995), 281--302.
+
+\bibitem{Puccetti}
+G. Puccetti and R. Wang.
+\href{https://doi.org/10.1214/15-STS525}{Extremal dependence concepts}.
+\emph{Statistical Science} 30 (2015), 485--517.
+
+\bibitem{Schwarz}
+C. Schwarz, B. Barber, X. Huang, P. Jorion and T. Odean.
+\href{https://doi.org/10.1111/jofi.13467}{The “Actual Retail Price” of equity trades}.
+\emph{Journal of Finance} 80 (2025), 2507--2541.
+
+\bibitem{SEC605Rule}
+U.S. Securities and Exchange Commission.
+\href{https://www.sec.gov/files/rules/final/2024/34-99679.pdf}{Disclosure of Order Execution Information}.
+Release No.~34-99679, 6 March 2024. \emph{Federal Register} 89 (15 April 2024), 26428.
+
+\bibitem{SEC605Plan}
+U.S. Securities and Exchange Commission.
+\href{https://www.sec.gov/files/rules/sro/nms/2025/34-103939-appendix.pdf}{National Market System Plan Establishing Procedures Under Rule 605 of Regulation NMS}.
+Appendix A to Release No.~34-103939, 10 September 2025. Section VI and Exhibit A.
+
+\bibitem{SEC605FAQ}
+U.S. Securities and Exchange Commission, Division of Trading and Markets.
+\href{https://www.sec.gov/rules-regulations/staff-guidance/trading-markets-frequently-asked-questions/frequently-asked-questions-rule-605-regulation-nms}{Frequently Asked Questions: Rule 605 of Regulation NMS}.
+1 April 2026, Questions 27, 37 and 38.
+
+\bibitem{ZhaoChung}
+X. Zhao and K.~H. Chung.
+\href{https://doi.org/10.1017/S0022109000004130}{Information disclosure and market quality: The effect of SEC Rule 605 on trading costs}.
+\emph{Journal of Financial and Quantitative Analysis} 42 (2007), 657--682.
+\end{thebibliography}
+\end{document}
