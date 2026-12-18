@@ -1,17 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,needspace}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=5000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -23,14 +17,19 @@
 \newcommand{\pos}[1]{\bigl[#1\bigr]_+}
 \newcommand{\fullhist}{\mathcal H}
 \hypersetup{pdftitle={Slow fills and prices outside the quote},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Slow fills and prices outside the quote\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-15 December 2026 \quad Version 1.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 15 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 Rule 605 reports give execution-time histograms and mean waits by price outcome. How many slow shares traded outside the quote? We derive sharp bounds in a divisible-share model. With three price outcomes the feasible late volumes fill a plane section of a box, up to closure. With a finite time cap the same geometry holds when a bounded share fraction in each class can contribute any wait up to the cap to its reported mean. Two opposing volume extremes determine a sharp dollar interval under a restriction on average amounts. For ordinary market orders in the August--October 2026 IBBD files, at least \(60.07\%\) of shares that waited a second or longer traded outside the receipt-time quote each month. The lower counts exceed a within-cell composition benchmark by 31.18 to 44.14 million shares. With a one-day cap the critical error shares for that comparison range from \(10.27\%\) to \(13.59\%\). At a fourfold limit on the ratio between early and late mean amounts in either direction, the corresponding figures for a positive dollar floor range from \(1.57\%\) to \(3.64\%\). In the original October data at a fivefold limit, all eight bins raise the floor relative to a single time split, from \(-\$109{,}067\) to \(\$106{,}831\). The sign change depends on the sample.
 
