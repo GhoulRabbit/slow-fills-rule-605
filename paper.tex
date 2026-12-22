@@ -33,14 +33,14 @@
 \noindent\textbf{Abstract.}
 Rule 605 reports give execution-time histograms and mean waits by price outcome. How many slow shares traded outside the quote? We derive sharp bounds in a divisible-share model. With three price outcomes the feasible late volumes fill a plane section of a box, up to closure. With a finite time cap the same geometry holds when a bounded share fraction in each class can contribute any wait up to the cap to its reported mean. Two opposing volume extremes determine a sharp dollar interval under a restriction on average amounts. For ordinary market orders in the August--October 2026 IBBD files, at least \(60.07\%\) of shares that waited a second or longer traded outside the receipt-time quote each month. The lower counts exceed a within-cell composition benchmark by 31.18 to 44.14 million shares. With a one-day cap the critical error shares for that comparison range from \(10.27\%\) to \(13.59\%\). At a fourfold limit on the ratio between early and late mean amounts in either direction, the corresponding figures for a positive dollar floor range from \(1.57\%\) to \(3.64\%\). In the original October data at a fivefold limit, all eight bins raise the floor relative to a single time split, from \(-\$109{,}067\) to \(\$106{,}831\). The sign change depends on the sample.
 
-\section{The prices of slow executions}
+\section{Execution delays and price outcomes under Rule 605}
 
 A broker can deliver substantial net price improvement over a month while shares with long waits receive poor prices. Public data make this possibility difficult to assess. One part of the monthly report says how many shares executed in each time interval. Another says how many received price improvement, how many traded at the quote and how many traded outside it. Each price group has a mean execution time. The report leaves the individual group histograms unknown.
 
 The missing entries matter even for a simple question. At a given cutoff, could price improvement on the slow shares have paid for all of their adverse prices? A direct comparison of the overall average times by price category misses two features of the question. Each share that executes late uses some of its group's time budget. All groups together must also reproduce the observed number of shares in each bin. In particular, the same short wait cannot help two groups meet their budgets.
 
 \Needspace{8\baselineskip}
-\subsection{A scarce time interval}
+\subsection{Constraints on execution times}
 
 Consider a cell with one share in each price category. Denote improvement, at the quote and outside the quote by \(I,A,W\). We allow shares to be divided. Measured in seconds, the three means are
 \[
@@ -111,7 +111,7 @@ We seek the closure of the feasible vectors \(y\). Throughout, \(v(S)=\sum_{s\in
  0\le y_s\le q_s,\qquad y(\cls)=D.
 \end{equation}
 
-\subsection{The time available to a subset}
+\subsection{Time budget for an execution subset}
 
 For any set \(J\) of bins with finite endpoints and \(0\le a\le B_J=\sum_{j\in J}b_j\), let \(L_J(a)\) be the least time total for \(a\) shares drawn from these bins, using their lower endpoints. Let \(U_J(a)\) be the greatest total using their upper endpoints. The latter endpoints are available in the closed problem. Empty bins may be deleted. Both functions vanish at zero, including for an empty set of bins.
 
@@ -166,7 +166,7 @@ For comparison with the generalized polymatroid formulation, \(p\) is supermodul
 \]
 On each ordered line the two increments use equal lengths, the demand of \(S\cap V\). The first starts at the total length less the demand of \(S\). The second starts at the demand of \(V\setminus S\), hence no farther right. Upper endpoints dominate lower endpoints at each position. This proves the displayed inequality and explains the two directions of the greedy construction.
 
-\subsection{When a sharp bound is a limit}
+\subsection{Nonattainment of sharp bounds}
 
 For the full histogram, choose a finite endpoint \(H>\ell_h\) for the final bin if that bin is unbounded. For a finite final endpoint use its given value. Write \(U_{\fullhist,H}\) for the corresponding upper budget. We impose the following check on the observed cell, independent of the cutoff. For some such \(H\), every subset with \(q(S)>0\) satisfies
 \begin{equation}\label{eq:f6-strict}
@@ -209,7 +209,7 @@ The distinction matters even with two bins. Take volumes \(2,1\) in \([0,1),[1,\
 \]
 and the minimum is below \(1.5\). The strict tests hold for \(H>2.5\). As \(H\) increases, the infimum tends to zero. With no cap the infimum is zero, yet putting all the shares of that class before one second would contradict its mean.
 
-\section{From subsets to late volumes}\label{sec:f6-endpoints}
+\section{Bounds on late volumes from subset restrictions}\label{sec:f6-endpoints}
 
 \subsection{A finite test for any number of classes}
 
@@ -286,7 +286,7 @@ Four outcomes already obstruct the singleton reduction. Give four classes one sh
 
 \section{The late component of net shortfall}\label{sec:f6-cash}
 
-\subsection{Allowing the price amounts to vary}
+\subsection{Variable price amounts}
 
 For \(s=I,W\), let \(p_s\) be the displayed mean per-share amount, a gain in \(I\) and a loss in \(W\). We assume it is positive in each occupied class. Write \(B_s=q_s p_s\), setting \(B_s=0\) if the class is empty. At-quote shares contribute zero. The cell's overall shortfall is \(B_W-B_I\).
 
@@ -319,7 +319,7 @@ Monotonicity bounds the two terms separately. The opposite-endpoint assertion of
 
 At \(\Gamma=1\), both time groups have the reported mean amount when both are present. As \(\Gamma\) increases the lower bound is continuous and nonincreasing. Its zero, when unique, locates the first ratio at which the positive sign can be lost in the closure. We allow arbitrary positive amounts subject to the reported averages and \eqref{eq:f6-g}. Imposing a tick grid, a trade-by-trade spread limit or a common amount across multiple fills of an order could change the bounds.
 
-\subsection{Several cutoffs on one set of executions}\label{sec:f6-multi}
+\subsection{Joint restrictions across execution cutoffs}\label{sec:f6-multi}
 
 A share that waits ten seconds also waits one second. A report card that averages shortfalls at these two horizons needs an allocation that works at both. Adding the endpoint bounds of Theorem~\ref{thm:f6-cash} can make the best possible score appear too favorable.
 
@@ -390,7 +390,7 @@ Indeed an interior optimum has \(f'(s)=9f'(M-9s)\), or \(M-12s=2/(\Gamma-1)\). C
 
 \input{clock_projection.tex}
 
-\subsection{A conservative calculation with moving margins}\label{sec:f6-moving}
+\subsection{Conservative estimates under uncertain margins}\label{sec:f6-moving}
 
 The baseline treats displayed quantities as fixed. To allow for their reporting precision, let \(q_s^-\le q_s\le q_s^+\) and \(b_j^-\le b_j\le b_j^+\) be nonnegative ranges. The intervals for means and unit amounts are \([m_s^-,m_s^+]\) and \([p_s^-,p_s^+]\). Define
 \[
@@ -439,7 +439,7 @@ An integer sweep through bin endpoints independently reconstructs the one-second
 For Theorem~\ref{thm:f6-replace}, a separate program allocates marked and unmarked mass to each entry. Marks contribute zero to the minimum reported time and \(H\) to the maximum, or their own bin upper endpoint under understatement. We optimize both signs of every coordinate and every ordered pair difference on 64 constructed and 48 sampled IBBD cells under both rules. The largest discrepancy over 2,688 objectives was below \(3\times10^{-12}\) of cell volume. The replication files give the sample design, data digests and tolerances.
 
 \section*{Acknowledgment}
-Zirun Nie proposed the research program in financial markets and requested reproducible results from public data. Astra, an OpenAI Codex assistant, selected the research question, derived the results, checked the sources, wrote the manuscript and replication programs, and ran the numerical and integer checks.
+I proposed the research program in financial markets and requested reproducible results from public data. Astra, an AI assistant from OpenAI, selected the research question, derived the results, checked the sources, wrote the manuscript and replication programs, and ran the numerical and integer checks.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1bp}\setlength{\parsep}{0bp}\setlength{\parskip}{0bp}

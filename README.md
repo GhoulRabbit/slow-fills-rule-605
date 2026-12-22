@@ -44,4 +44,4 @@ Zirun Nie proposed the research program in financial markets and requested repro
 }
 ```
 
-PDF SHA-256 `bc49b5378fa4baddaea86f325aaebe3360580d696bc943b01ed87a05c93d5723`
+PDF SHA-256 `834844c2120f4592437116d9ad3dca45dd4eca848ecf2a012b9438d6f879be5b`
