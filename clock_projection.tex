@@ -1,4 +1,4 @@
-\subsection{What if the two clocks disagree?}\label{sec:f6-replace}
+\subsection{Discrepancies between execution times and reported averages}\label{sec:f6-replace}
 
 Suppose a share took ten seconds to execute. Its full wait enters the time histogram. If a separate calculation feeds zero into the price-class mean, the reported budget for placing shares late can be too small. Raising every class mean by a fixed tolerance misses an important restriction on this example. To release ten share-seconds of budget by changing a single share, there must be a wait that long available to change.
 
@@ -51,5 +51,5 @@ For the upper-time tests under replacement put \(b=u_k-u_j\) and \(z'_s=u_kn_s+H
 For understatement use this last display with \(n=q,d=0\). Intersect over pairs and impose the mass restrictions. These are ordinary bounds on subset sums, so the three-class and dollar arguments apply unchanged.
 \end{proof}
 
-\paragraph{Why the denominator matters.}
+\paragraph{Effect of the denominator.}
 Return to the opening example with a cap of six seconds. Mark up to \(0.1\) share in each class. Among \(I,A\) at most \(1.1\) unmarked shares can be late by the same two-share-second budget. Thus \(y_W\ge0.7\). To attain equality, put \(0.2\) improved shares at time 1 and \(0.3\) at time 2, and put \(0.8\) at-quote shares at time 2. In each class report zero for \(0.1\) share at time 2. Put \(0.7\) outside shares at \(22/7\) and all remaining mass at zero. This works under either rule. If instead all \(0.3\) marks can go to \(I\), move \(0.2\) of its early mass to time 2 and mark it, return \(0.1\) of \(A\) to zero, and put \(0.6\) of \(W\) at \(11/3\). Report all \(A,W\) times truthfully. The bound then falls to \(0.6\).

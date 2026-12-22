@@ -2,7 +2,7 @@
 
 In October, the IBBD file records 1.56 billion executed shares of ordinary market orders. Only \(18.82\%\) executed outside the quote. For the 248.6 million shares executed at least a second after receipt, the lower bound on that fraction is \(64.48\%\). How much of this difference could arise simply because the slow shares came from a different set of stocks and order sizes?
 
-\subsection{What the files measure}
+\subsection{Reported quantities under Rule 605}
 
 We use 21 public detailed monthly reports under Rule 605, covering August through October 2026 for each of seven reporting codes. The amended rule defines the covered orders and execution statistics \cite{SEC605Rule}. The plan specifies a record for each combination of security, order type and order size \cite[Section VI and Exhibit A]{SEC605Plan}. We retain the ordinary market-order code \texttt{MXXNN}. Within a report, a cell is the combination of symbol, lot-size flag and order-notional band. The size bands are in dollars. A partial execution contributes the shares filled at that time. The weights throughout are executed shares \cite[Example 27-1 and Question 37]{SEC605FAQ}.
 
@@ -63,7 +63,7 @@ Table~\ref{tab:f6-scope} gives the full cross-section at one second. The lower b
 
 We focus on IBBD because the separation there recurs in every month and applies to substantial volume. This choice follows inspection of the panel. The exercise describes the selected reports. Differences in customer flow, security composition, order instructions and the point at which a reporting entity receives an order preclude a broker ranking from these figures.
 
-\subsection{How much information is in the eight bins?}
+\subsection{Bounds from the eight execution time intervals}
 
 In October, reweighting cells raises the outside fraction from \(18.82\%\) to \(46.72\%\). Even after that adjustment, the smallest feasible outside count exceeds the benchmark by 44.14 million shares. Table~\ref{tab:f6-strength} traces the remaining difference to two distinct features of the disclosures.
 
@@ -168,7 +168,7 @@ Let \(S_c\) be the cell's net shortfall and \(Q_c,E_c\) the reported average quo
 
 \input{clock_results.tex}
 
-\subsection{Which cells carry the result?}
+\subsection{Contributions by order size and order count}
 
 Table~\ref{tab:f6-groups} shows why a count comparison and a dollar comparison answer different questions. In the bands below \$20,000, each month still exhibits a positive excess outside fraction. Each dollar interval, however, admits net improvement. At and above \$20,000 the lower bound on late shortfall is positive each month. Because the two size groups partition the cells, their dollar floors add exactly before rounding.
 
@@ -213,7 +213,7 @@ Among the selections in Table~\ref{tab:f6-groups}, cells with at least 100 cover
 
 \input{screen_results.tex}
 
-\subsection{Moving the cutoff}
+\subsection{Sensitivity to the execution time threshold}
 
 One second is the only reported cutoff at which the full IBBD sample shows both a strictly positive lower excess count and a strictly positive dollar floor at \(\Gamma=4\) in every month. Table~\ref{tab:f6-horizon} displays all seven cuts. At ten seconds the minimum excess count stays positive throughout, while the cash floor falls below zero in August and September. At five minutes the October dollar floor remains positive even though the outside count can fall below Mix.
 
