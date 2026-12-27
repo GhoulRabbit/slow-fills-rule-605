@@ -1,0 +1,68 @@
+Reproduction record for version 2.0
+Price reversals and execution delays under two benchmarks
+27 December 2026
+
+Checked environment
+CPython 3.12.14 on 64-bit Windows, NumPy 2.3.5, SciPy 1.18.1
+XeLaTeX from TeX Live 2024, Times New Roman and TeX Gyre Termes Math
+
+Original inputs
+Both compressed archives and their unique decompressed text members
+matched the byte lengths and SHA-256 entries in sources.csv. The
+publisher downloads matched the input copies used in the clean run.
+
+Clean replication
+python -B reproduce.py ../reports ../run-checked --scipy
+
+The numerical programs ran in a separate source copy, starting from
+the two ZIPs and a new output folder. All 23 generated CSVs and
+tables.tex matched byte for byte. After an editorial update to the
+first-publication date in the page template, the distributed index.html
+was regenerated separately from those clean tables and matched byte
+for byte. All 63 interactive selections ran successfully.
+
+Prices, time bins and sample checks
+October   57,983 ordinary market-order cells, 57,891 with positive volume
+November  57,889 ordinary market-order cells, 57,755 with positive volume
+Time margins and both sets of sign margins agreed on every retained cell.
+Strict feasibility was checked for every nonempty group of old signs.
+
+Amount tests
+1,567 positive full discrepancies and 7,385 binary partitions on those cells
+55 cells admit exact constancy for each two-group partition, 725 witnesses
+7 also admit exact constancy for each three-group partition, 175 witnesses
+No unresolved zero full discrepancy in the baseline
+19,213 occupied-support partitions and 4,140 common rules evaluated
+367 scalar-score checks in 201 cells
+1,567 pooled-clock formulas matched exact linear programs
+1,398 separate linear objectives verified the effective-spread screen
+
+Independent objectives
+148 cells, 1,480 share bounds and 296 dollar minima
+All expanded rational objectives agreed exactly with the reductions.
+Maximum absolute differences in separately normalized HiGHS checks
+Share objectives     1.556046957951196e-15
+Dollar objectives    7.342217112071836e-16
+36 disclosure scenarios checked in two measurement classes by subset DP
+
+Constructed cases
+113,761 nested-margin panels through six benchmarks and five unit shares
+12,960 hinge identities
+All single merges of sharp examples for two through eight bins
+667 common-rule tests covering every edge and split for two through six bins
+
+Additional screened-sample check
+python -B code/screen_check.py ../reports ../run-checked/results
+October    34,819 cells, 667 positive, $63,901.510162611 baseline discrepancy
+November   33,219 cells, 582 positive, $60,544.589210001 baseline discrepancy
+The CRCL, SMX and USDE examples all survive these screens.
+
+Manuscript checks
+Two XeLaTeX passes produced 37 pages and 11 tables.
+No missing glyphs, overfull boxes or unresolved references.
+Font embedding and PDF page layout were checked separately.
+The supplied paper SHA-256 is 82fb966ebf92dccfdfc0a703a8e2d355d7ad293cf14def82f1c9eaf52264d577
+
+The checks cover the data and finite instances specified above.
+The general proofs appear in paper.tex and paper.pdf.
+See SHA256SUMS for the exact file digests of this version.

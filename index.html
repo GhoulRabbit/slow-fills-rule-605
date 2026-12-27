@@ -3,28 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Slow fills and prices outside the quote · Zirun Nie</title>
-<meta name="description" content="Sharp bounds on the prices of slow executions from public Rule 605 histograms and class means, with sensitivity to errors in reported waits and reproducible calculations for 21 reports.">
-<meta name="citation_title" content="Slow fills and prices outside the quote">
+<title>Price reversals and execution delays under two benchmarks · Zirun Nie</title>
+<meta name="description" content="Rule 605 execution quality, NBBO price improvement and odd-lot quotes. Sharp reversal bounds, tests for constant mean amounts by execution time and optimal reporting cutoffs.">
+<meta name="citation_title" content="Price reversals and execution delays under two benchmarks">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/15">
 <meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/slow-fills-rule-605/paper.pdf">
 <link rel="canonical" href="https://ghoulrabbit.github.io/slow-fills-rule-605/">
 <style>
-html{background:white;color:#181818}body{max-width:46rem;margin:clamp(1.5rem,5vw,4rem) auto;padding:0 min(6vw,2rem);font:1.12rem/1.58 Georgia,serif}
-h1,h2{line-height:1.18;text-wrap:balance}h1{font-size:clamp(1.8rem,5vw,2.5rem);margin-bottom:.5em}h2{font-size:1.35em;margin:1.55em 0 .6em}
-a{color:#1b4666;text-underline-offset:3px}a,pre,p{overflow-wrap:anywhere}p{margin:.55rem 0 1rem}nav{display:flex;flex-wrap:wrap;column-gap:1.4rem;row-gap:.4em;padding:1em 0;border-block:1px solid #ddd}
-[lang=zh-CN]{line-height:1.85}pre{font:1rem/1.5 Georgia,serif;white-space:pre-wrap}
+:root{color:#171e29;background:#fff;--ink:#143e58;--soft:#f2f6f8;--line:#cfdae0}
+*{box-sizing:border-box}
+body{max-width:49rem;margin:clamp(1rem,5vw,4rem) auto;padding:0 clamp(1rem,5vw,2rem);font:1.115rem/1.6 Georgia,"Times New Roman",serif}
+h1,h2{line-height:1.16;text-wrap:balance;font-weight:600}h1{font-size:clamp(2rem,5.5vw,2.8rem);letter-spacing:-.025em;margin:0 0 .42em}
+h2{font-size:1.45em;margin:1.45em 0 .46em}p{margin:.45em 0 .91em}a{color:var(--ink);text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;border-block:1px solid var(--line);padding:.8rem 0}
+header p,.sub,nav,label,select,.fig{font:1rem/1.55 system-ui,sans-serif}.sub{font-size:.94rem;color:#384957}
+.box{background:var(--soft);padding:1rem 1.15rem;border-block:1px solid var(--line);margin-top:1em}
+.controls{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:end}label{flex:1 1 auto;font-size:.88rem}
+select{display:block;width:100%;margin:.2rem 0 0;background:white;color:var(--ink);border:1px solid #90a5b1;border-radius:3px;padding:.3rem .45rem}
+label:focus-within,select:focus-visible{outline-color:var(--ink)}
+#cuts{margin:1em 0 .55em;color:var(--ink);font-size:1.22em;font-weight:bold;line-height:1.4}
+.fig{display:grid;grid-template-columns:1fr auto;gap:.22rem 1rem;align-items:center;font-variant-numeric:tabular-nums}
+.fig b{text-align:right}.track{grid-column:1/-1;background:#d4e0e5;height:.36rem;margin:0 0 .58rem}.track span{display:block;background:#225b66;height:100%}
+.box p:last-child{margin-bottom:0}pre{font:1rem/1.55 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+[lang=zh-CN]{line-height:1.85}footer{border-top:1px solid var(--line);margin:1.75em 0 3em;padding-top:.2rem}
+@media(max-width:30rem){.box{padding:.8rem}.fig{font-size:.87rem;gap:.18rem .4rem}select{font-size:1rem}}
 </style>
 </head>
-<body><main>
-<header><h1>Slow fills and prices outside the quote</h1><p>Zirun Nie · Qiuzhen College, Tsinghua University · 15 December 2026 · Version 1.0</p>
-<nav><a href="paper.pdf">Paper (PDF)</a><a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/main/paper.tex">TeX source</a><a href="https://github.com/GhoulRabbit/slow-fills-rule-605/tree/v1.0">Repository</a><a href="#cite">Citation</a></nav></header>
-<h2>Execution prices after waits of at least one second</h2><p>How often did shares that waited at least one second execute outside the receipt-time quote?</p><p>In August, September and October 2026, at least 60.07% of the IBBD ordinary market-order shares executed one second or more after receipt traded outside the receipt-time quote each month. The lower counts exceed a within-cell benchmark by 31.18 to 44.14 million shares.</p><p>The three price outcomes fill a plane section of a box in the divisible-share model, up to closure. With a finite cap the same characterization survives arbitrary errors in the reported waits of a bounded fraction of the shares in each class and cell. Under a one-day cap the count comparison survives error allowances below 10.26% each month. A positive dollar floor at a fourfold early-to-late amount limit is more sensitive, with critical shares from 1.57% to 3.64%.</p><p>With the original October margins and a fivefold limit on mean amounts in both directions, changing from a single time split to all eight bins raises the late net shortfall floor from −$109,067 to +$106,831. This sign change survives dropping any one symbol. It disappears under two natural sample screens. A convex program links several cutoffs on a common allocation.</p>
-<section lang="zh-CN"><h2>等待至少一秒的订单的成交价与接单时报价</h2><p>美国 Rule 605 报告能告诉我们，等了一秒以上才成交的股票，有多少成交价比接单时的报价更差吗？</p><p>2026 年 8 至 10 月，IBBD 普通市价单中等待至少一秒才成交的股份，每月至少有 60.07% 的成交价劣于接单时的报价。逐单元调整成交构成后，股数下界仍高于基准 3,118 万至 4,414 万股。固定时间分布、价格类别及金额，等待时间上限取一天，允许同一单元每个价格类别中的部分股份在分类均值里任意错报等待时间。股数结论失去严格正下界的临界比例约为 10.27% 至 13.59%，四倍金额限制下净价差损失的相应临界比例约为 1.57% 至 3.64%。这些数值衡量报告边际下的稳健性，实际等待的因果代价另需识别。</p></section>
-<h2>Relation to earlier work</h2><p>Studies of execution quality compare speed and price using monthly reports or individual fills. Here the target is a missing cross-tabulation within each one of the public cells. A shared time histogram limits both the attainable price mix and the effect of a given fraction of erroneous conditional waits.</p><p><a href="https://www.sec.gov/files/rules/final/2024/34-99679.pdf">SEC adopting release</a> · <a href="https://www.sec.gov/files/rules/sro/nms/2025/34-103939-appendix.pdf">Rule 605 reporting plan</a> · <a href="https://www.interactivebrokers.com/en/general/about/IBKR-IBBD-Reports.php">IBBD reports</a> · <a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v1.0/REPLICATION.md">Replication guide</a> · <a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v1.0/sources.csv">Source manifest</a> · <a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v1.0/audit.txt">Independent audit</a> · <a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v1.0/multicut.txt">Joint score checks</a></p>
-<h2>Verification and scope</h2><p>Source digests, exact integer feasibility checks, sampled primal and dual certificates, an independent integer sweep for 176,116 IBBD cells and 2,688 additional conditional-clock LP checks. The two-horizon correction also has a rational replication. The bounds condition on selected fields and on the stated amount restrictions.</p><p>I proposed the research program in financial markets and requested reproducible results from public data. Astra, an AI assistant from OpenAI, selected the research question, derived the results, checked the sources, wrote the manuscript and replication programs, and ran the numerical and integer checks.</p>
-<h2 id="cite">Citation</h2><pre>Zirun Nie. Slow fills and prices outside the quote. Preprint, version 1.0, 15 December 2026. https://github.com/GhoulRabbit/slow-fills-rule-605/tree/v1.0</pre>
-<p><a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v1.0/CITATION.cff">Citation file</a> · <a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v1.0/paper.pdf">Versioned PDF</a></p>
-</main></body>
+<body>
+<main>
+<header>
+<h1>Price reversals and execution delays under two benchmarks</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>Version 2.0 · 27 December 2026 · First posted 15 December 2026</p>
+<nav aria-label="Paper files"><a href="paper.pdf">Paper (PDF)</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v2.0/REPLICATION.md">Replication</a><a href="https://github.com/GhoulRabbit/slow-fills-rule-605/tree/v2.0">Repository</a><a href="#citation">Citation</a></nav>
+</header>
+<section>
+<h2>Price improvement at two quotes</h2>
+<p>A buy at $20.02 beats a national best offer of $20.03 and misses a displayed odd lot at $20.01. How often must such reversals occur when only aggregate execution reports are available?</p>
+<p>In the October and November 2026 IBBD market-order reports, at least <strong>265.15 million</strong> and <strong>285.27 million</strong> shares move from improved to outside. The lower bounds are 28.25% and 29.02% of NBBO-improved volume. Displayed depth can be small. The figures measure a change of benchmark and do not quantify a realizable trading gain.</p>
+</section>
+<section>
+<h2>Common execution-time cutoffs</h2>
+<p>Can average improvements and shortfalls stay constant across time groups within each report cell? Keeping the full published clock constraints, the eight-bin test rejects constancy in 1,567 cells. In 55 of these, every split into two groups admits exact constancy.</p>
+<div class="box">
+<div class="controls">
+<label>Sample<select id="sample"><option value="both">Both months</option><option value="202610">October</option><option value="202611">November</option></select></label>
+<label>Groups<select id="groups"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>Maximize<select id="goal"><option value="usd">Dollar discrepancy</option><option value="hit">Cells detected</option><option value="sharp">Sharp values</option></select></label>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<p id="cuts">1 s · 10 s · 300 s</p>
+<div class="fig">
+<span>Dollar discrepancy</span><b id="usd">$131,142.99</b><div class="track"><span id="usdbar"></span></div>
+<span>Cells detected</span><b id="hit">1,500 / 1,567</b><div class="track"><span id="hitbar"></span></div>
+<span>Sharp values</span><b id="sharp">1,406 / 1,567</b><div class="track"><span id="sharpbar"></span></div>
+</div></div>
+<p class="sub">Bars compare the chosen rule with all eight bins. A sharp value reproduces the full positive discrepancy for that cell. Dollar discrepancy counts reallocations of reported amounts across groups relative to proportional allocation.</p>
+</div>
+<p>With four groups across both months, moving the last cutoff from 300 to 30 seconds gives up $172.04 in the discrepancy bound and detects 59 additional cells.</p>
+<p>The single-cell optimum has labels that rise weakly and then fall weakly in time. It can be found in polynomial time for a variable group budget. A common partition across cells gives an NP-complete decision problem already with two groups. The <a href="results/common_all.csv">full list of 4,140 partitions</a> covers the eight reported bins.</p>
+</section>
+<section>
+<h2>Reporting reversal rates by order size</h2>
+<p>The unresolved cumulative counts form a Lipschitz path once the public midpoints are subtracted. In November, four weighted combinations of adjacent prefix counts limit the worst error across eight cumulative rates to 2.596 percentage points. The best four direct prefix counts give 3.394 points. The paper establishes exact bounds for noisy measurements on a rooted tree.</p>
+<p><a href="results/design.csv">Errors by budget and noise</a> · <a href="results/locations.csv">Exact weights</a> · <a href="results/bands.csv">Size bands</a></p>
+</section>
+<section>
+<h2>Data and scope</h2>
+<p>The study uses ordinary market-order cells in two <a href="https://www.interactivebrokers.com/en/general/about/IBKR-IBBD-Reports.php">Interactive Brokers Rule 605 reports</a>. It conditions on selected public fields under a divisible-share model with rounding intervals. Separate checks address the effective spread, execution quantities and sensitivity to time and price errors.</p>
+<p><a href="sources.csv">Source manifest</a> · <a href="REPRODUCED.txt">Reproduction checks</a> · <a href="https://github.com/GhoulRabbit/slow-fills-rule-605/tree/v1.0">Version 1.0, Slow fills and prices outside the quote</a></p>
+<p lang="zh-CN">美股 Rule 605 执行质量报告只公布了等待时间和成交价格分类的汇总数。引入零股报价后，有多少原本优于全国最佳买卖报价（NBBO）的成交转为劣价？各时间组的平均改善额和平均劣价额能否相同？本文给出反转股数的精确界，比较逐个单元选取时间分组与全体共用一套切点的效果，并研究按订单金额披露累计反转率的方法。</p>
+</section>
+<footer>
+<h2 id="citation">Citation</h2>
+<pre>Zirun Nie. Price reversals and execution delays under two benchmarks. Preprint, version 2.0, 27 December 2026. https://github.com/GhoulRabbit/slow-fills-rule-605/tree/v2.0</pre>
+<p><a href="CITATION.cff">Citation file</a> · <a href="https://github.com/GhoulRabbit/slow-fills-rule-605/blob/v2.0/paper.pdf">Versioned PDF</a></p>
+<p class="sub">The paper’s acknowledgment describes the author’s research choices and Astra’s work on the proofs, manuscript and replication.</p>
+</footer>
+</main>
+<script>
+"use strict";
+const rows={"202610-2-hit":["00001111","65712.242984702",655,583],"202610-2-sharp":["00001111","65712.242984702",655,583],"202610-2-usd":["00001111","65712.242984702",655,583],"202610-3-hit":["00001222","68776.631653215",783,740],"202610-3-sharp":["00001222","68776.631653215",783,740],"202610-3-usd":["00001222","68776.631653215",783,740],"202610-4-hit":["00001233","68907.767575894",827,810],"202610-4-sharp":["00001233","68907.767575894",827,810],"202610-4-usd":["00001223","69022.475040908",789,752],"202610-5-hit":["00001234","69094.303107478",829,819],"202610-5-sharp":["00012344","68908.114280015",827,820],"202610-5-usd":["00001234","69094.303107478",829,819],"202610-6-hit":["00012345","69094.649811599",829,829],"202610-6-sharp":["00012345","69094.649811599",829,829],"202610-6-usd":["00012345","69094.649811599",829,829],"202610-7-hit":["00123456","69094.649811599",829,829],"202610-7-sharp":["00123456","69094.649811599",829,829],"202610-7-usd":["00123456","69094.649811599",829,829],"202610-8-hit":["01234567","69094.649811599",829,829],"202610-8-sharp":["01234567","69094.649811599",829,829],"202610-8-usd":["01234567","69094.649811599",829,829],"202611-2-hit":["00001111","61182.028781720",576,496],"202611-2-sharp":["00001111","61182.028781720",576,496],"202611-2-usd":["00001111","61182.028781720",576,496],"202611-3-hit":["00001222","61967.701856207",695,632],"202611-3-sharp":["00001222","61967.701856207",695,632],"202611-3-usd":["00001222","61967.701856207",695,632],"202611-4-hit":["00001233","62063.181291075",732,702],"202611-4-sharp":["00001233","62063.181291075",732,702],"202611-4-usd":["00001223","62120.514619670",711,654],"202611-5-hit":["00001234","62171.908749901",738,720],"202611-5-sharp":["00001234","62171.908749901",738,720],"202611-5-usd":["00001234","62171.908749901",738,720],"202611-6-hit":["00012345","62174.789450358",738,738],"202611-6-sharp":["00012345","62174.789450358",738,738],"202611-6-usd":["00012345","62174.789450358",738,738],"202611-7-hit":["00123456","62174.789450358",738,738],"202611-7-sharp":["00123456","62174.789450358",738,738],"202611-7-usd":["00123456","62174.789450358",738,738],"202611-8-hit":["01234567","62174.789450358",738,738],"202611-8-sharp":["01234567","62174.789450358",738,738],"202611-8-usd":["01234567","62174.789450358",738,738],"both-2-hit":["00001111","126894.271766422",1231,1079],"both-2-sharp":["00001111","126894.271766422",1231,1079],"both-2-usd":["00001111","126894.271766422",1231,1079],"both-3-hit":["00001222","130744.333509422",1478,1372],"both-3-sharp":["00001222","130744.333509422",1478,1372],"both-3-usd":["00001222","130744.333509422",1478,1372],"both-4-hit":["00001233","130970.948866969",1559,1512],"both-4-sharp":["00001233","130970.948866969",1559,1512],"both-4-usd":["00001223","131142.989660578",1500,1406],"both-5-hit":["00001234","131266.211857379",1567,1539],"both-5-sharp":["00012344","130974.176271547",1559,1540],"both-5-usd":["00001234","131266.211857379",1567,1539],"both-6-hit":["00012345","131269.439261957",1567,1567],"both-6-sharp":["00012345","131269.439261957",1567,1567],"both-6-usd":["00012345","131269.439261957",1567,1567],"both-7-hit":["00123456","131269.439261957",1567,1567],"both-7-sharp":["00123456","131269.439261957",1567,1567],"both-7-usd":["00123456","131269.439261957",1567,1567],"both-8-hit":["01234567","131269.439261957",1567,1567],"both-8-sharp":["01234567","131269.439261957",1567,1567],"both-8-usd":["01234567","131269.439261957",1567,1567]};
+const el=id=>document.getElementById(id);
+const count=new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
+const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+const labels=["0.1 ms","1 ms","10 ms","1 s","10 s","30 s","300 s"];
+function render(){
+ const [s,k,o]=["sample","groups","goal"].map(id=>el(id).value);
+ const [p,usd,hit,sharp]=rows[s+"-"+k+"-"+o];
+ const [,total,n]=rows[s+"-8-usd"];
+ const cuts=labels.filter((_,i)=>p[i]!==p[i+1]);
+ el("cuts").textContent=cuts.join(" · ");
+ el("usd").textContent=money.format(usd);
+ el("hit").textContent=count.format(hit)+" / "+count.format(n);
+ el("sharp").textContent=count.format(sharp)+" / "+count.format(n);
+ for(const [id,f] of [["usd",usd/total],["hit",hit/n],["sharp",sharp/n]])el(id+"bar").style.width=(100*f)+"%";
+}
+for(const id of ["sample","groups","goal"])el(id).addEventListener("change",render);
+render();
+</script>
+</body>
 </html>
